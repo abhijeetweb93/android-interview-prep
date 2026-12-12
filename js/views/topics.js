@@ -269,6 +269,19 @@ const UNIFIED_TRACK_CONFIG = {
       { id: 'topic/design_patterns/mvc_mvvm', short: 'MVVM', pill: '9 · MVC & MVVM' },
     ],
   },
+  architectural_patterns: {
+    heading: '🏛️ Architectural Patterns — MVP, MVVM & Clean Architecture',
+    subtitle: 'MVP · MVVM · Clean Architecture in Kotlin',
+    noteKey: 'topic/architectural_patterns/all',
+    noteTitle: '📝 Architectural Patterns Personal Notes',
+    notePlaceholder: 'Summarize MVP vs MVVM vs Clean Architecture trade-offs for interviews...',
+    order: [
+      { id: 'topic/architectural_patterns/README', short: 'Overview', pill: 'Overview' },
+      { id: 'topic/architectural_patterns/mvp', short: 'MVP', pill: '1 · MVP' },
+      { id: 'topic/architectural_patterns/mvvm', short: 'MVVM', pill: '2 · MVVM' },
+      { id: 'topic/architectural_patterns/clean_architecture', short: 'Clean', pill: '3 · Clean Architecture' },
+    ],
+  },
 };
 
 function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
