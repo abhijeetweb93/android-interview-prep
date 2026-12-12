@@ -32,6 +32,11 @@ export async function renderTopics(main, sidebar, routeParam, query) {
   const chunk = await getTopicChunk(activeTrack);
   const trackMeta = tracks.find((t) => t.track === activeTrack);
 
+  if (activeTrack === 'solid') {
+    renderSolidUnified(main, chunk, trackMeta, activeDocId);
+    return;
+  }
+
   if (activeDocId) {
     const doc = chunk.items.find((d) => d.id === activeDocId);
     if (doc) {
@@ -227,4 +232,111 @@ function renderTopicReader(main, doc, trackMeta, siblings) {
   };
 
   renderDoc();
+}
+
+function renderSolidUnified(main, chunk, trackMeta, focusId) {
+  const order = [
+    { id: 'topic/solid/README', short: 'Overview', pill: 'Overview' },
+    { id: 'topic/solid/S', short: 'S', pill: 'S · SRP' },
+    { id: 'topic/solid/O', short: 'O', pill: 'O · OCP' },
+    { id: 'topic/solid/L', short: 'L', pill: 'L · LSP' },
+    { id: 'topic/solid/I', short: 'I', pill: 'I · ISP' },
+    { id: 'topic/solid/D', short: 'D', pill: 'D · DIP' },
+  ];
+
+  const orderedDocs = order
+    .map((o) => {
+      const doc = chunk.items.find((d) => d.id === o.id);
+      return doc ? { ...o, doc } : null;
+    })
+    .filter(Boolean);
+
+  const totalLines = orderedDocs.reduce((acc, x) => acc + x.doc.lines, 0);
+
+  main.innerHTML = `
+    <div class="prose-container">
+      <div class="problem-header">
+        <div>
+          <h1 style="margin:0;font-size:1.6rem;">🧱 SOLID Principles — Complete Guide (S · O · L · I · D)</h1>
+          <div class="problem-meta">
+            <span class="badge badge-accent">${escapeHtml(trackMeta.label)}</span>
+            <span class="badge badge-indigo">All 5 Principles on One Page</span>
+            <span class="badge badge-neutral">${totalLines.toLocaleString()} lines</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" style="position:sticky;top:calc(var(--topbar-h) + 8px);z-index:20;background:var(--bg-elev);padding:10px 14px;border-radius:12px;border:1px solid var(--border);margin-bottom:18px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          ${orderedDocs.map((x) => `
+            <button class="chip ${focusId === x.id || (!focusId && x.short === 'Overview') ? 'active' : ''}" data-solid-jump="solid-sec-${x.short}">${escapeHtml(x.pill)}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      ${orderedDocs.map((x) => {
+        const conf = progress.topicConf[x.doc.id] || '';
+        return `
+          <section id="solid-sec-${x.short}" class="card" style="margin-bottom:20px;scroll-margin-top:128px;">
+            <div class="pane-header" style="flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-indigo">${escapeHtml(x.pill)}</span>
+                <span class="muted small">${x.doc.lines} lines · <code>${escapeHtml(x.doc.sourcePath)}</code></span>
+              </div>
+              <div class="status-group">
+                <button class="status-btn ${conf === 'known' ? 'active' : ''}" data-solid-conf="known" data-docid="${escapeHtml(x.doc.id)}">🔵 Known</button>
+                <button class="status-btn ${conf === 'fuzzy' ? 'active' : ''}" data-solid-conf="fuzzy" data-docid="${escapeHtml(x.doc.id)}">🟡 Fuzzy</button>
+                <button class="status-btn ${conf === 'unknown' ? 'active' : ''}" data-solid-conf="unknown" data-docid="${escapeHtml(x.doc.id)}">❓ Unknown</button>
+              </div>
+            </div>
+            ${renderMarkdown(x.doc.md, { contextPath: x.doc.sourcePath })}
+          </section>
+        `;
+      }).join('')}
+
+      <div class="card">
+        <div class="pane-header">
+          <strong>📝 SOLID Personal Notes</strong>
+          <span class="muted small" id="solid-note-state">Auto-saved locally</span>
+        </div>
+        <textarea id="solid-notes-box" rows="6" style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:inherit;font-size:0.94rem;" placeholder="Summarize key SOLID takeaways and Android/Kotlin examples...">${escapeHtml(progress.notes['topic/solid/all'] || '')}</textarea>
+      </div>
+    </div>
+  `;
+
+  attachMarkdownHandlers(main);
+
+  main.querySelectorAll('[data-solid-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      main.querySelectorAll('[data-solid-jump]').forEach((b) => b.classList.toggle('active', b === btn));
+      const el = document.getElementById(btn.dataset.solidJump);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  main.querySelectorAll('[data-solid-conf]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const docId = btn.dataset.docid;
+      setTopicConf(docId, btn.dataset.solidConf);
+      const cur = progress.topicConf[docId] || '';
+      btn.parentElement.querySelectorAll('[data-solid-conf]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.solidConf === cur);
+      });
+    });
+  });
+
+  main.querySelector('#solid-notes-box')?.addEventListener('input', (e) => {
+    setNote('topic/solid/all', e.target.value);
+    const st = main.querySelector('#solid-note-state');
+    if (st) st.textContent = 'Saved ✓';
+  });
+
+  if (focusId) {
+    const matched = orderedDocs.find((x) => x.id === focusId);
+    if (matched) {
+      setTimeout(() => {
+        document.getElementById(`solid-sec-${matched.short}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+    }
+  }
 }

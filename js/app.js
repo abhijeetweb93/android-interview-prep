@@ -27,8 +27,14 @@ function parseRoute() {
 }
 
 async function resolveRepoPath(query) {
-  const target = (query.get('path') || '').replace(/\/$/, '');
+  let target = (query.get('path') || '').replace(/\/$/, '');
+  const ctx = query.get('ctx') || '';
   const manifest = await getManifest();
+
+  if (ctx && !target.includes('/')) {
+    const ctxDir = ctx.includes('/') ? ctx.slice(0, ctx.lastIndexOf('/')) : '';
+    if (ctxDir) target = `${ctxDir}/${target}`;
+  }
 
   // Check DSA sourcePath lookup
   if (manifest.dsaLookupByPath[target]) {
