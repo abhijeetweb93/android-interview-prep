@@ -299,6 +299,48 @@ const UNIFIED_TRACK_CONFIG = {
       { id: 'topic/oops/realtime_flutter', short: 'ShoppingFlutter', pill: '7 · Shopping App (Flutter)', category: 'Real-Time Application' },
     ],
   },
+  android_questions: {
+    heading: '📱 Android Interview Guide — Complete Question Bank',
+    subtitle: 'All 32 Android Guides on One Page (Beginner · Intermediate · Advanced · Scenarios)',
+    compactFilterBar: true,
+    noteKey: 'topic/android_questions/all',
+    noteTitle: '📝 Android Personal Notes',
+    notePlaceholder: 'Summarize Lifecycle, ViewModel, Compose/Views, Performance, and Scenario takeaways...',
+    order: [
+      { id: 'topic/android_questions/README', short: 'Overview', pill: 'Overview', category: 'Overview' },
+      { id: 'topic/android_questions/beginner/Basics', short: 'Basics', pill: '1 · Basics', category: 'Beginner' },
+      { id: 'topic/android_questions/beginner/ActivityLifecycle', short: 'ActivityLifecycle', pill: '2 · Activity Lifecycle', category: 'Beginner' },
+      { id: 'topic/android_questions/beginner/FragmentLifecycle', short: 'FragmentLifecycle', pill: '3 · Fragment Lifecycle', category: 'Beginner' },
+      { id: 'topic/android_questions/beginner/Intents', short: 'Intents', pill: '4 · Intents', category: 'Beginner' },
+      { id: 'topic/android_questions/beginner/Permissions', short: 'Permissions', pill: '5 · Permissions', category: 'Beginner' },
+      { id: 'topic/android_questions/beginner/UILayouts', short: 'UILayouts', pill: '6 · UI Layouts', category: 'Beginner' },
+      { id: 'topic/android_questions/beginner/RecyclerView', short: 'RecyclerView', pill: '7 · RecyclerView', category: 'Beginner' },
+      { id: 'topic/android_questions/intermediate/ViewModelLiveData', short: 'ViewModelLiveData', pill: '8 · ViewModel & LiveData', category: 'Intermediate' },
+      { id: 'topic/android_questions/intermediate/ArchitecturePatterns', short: 'ArchitecturePatterns', pill: '9 · Architecture Patterns', category: 'Intermediate' },
+      { id: 'topic/android_questions/intermediate/Navigation', short: 'Navigation', pill: '10 · Navigation', category: 'Intermediate' },
+      { id: 'topic/android_questions/intermediate/Retrofit', short: 'Retrofit', pill: '11 · Retrofit', category: 'Intermediate' },
+      { id: 'topic/android_questions/intermediate/RoomDatabase', short: 'RoomDatabase', pill: '12 · Room Database', category: 'Intermediate' },
+      { id: 'topic/android_questions/intermediate/WorkManager', short: 'WorkManager', pill: '13 · WorkManager', category: 'Intermediate' },
+      { id: 'topic/android_questions/intermediate/DataBinding', short: 'DataBinding', pill: '14 · Data & View Binding', category: 'Intermediate' },
+      { id: 'topic/android_questions/intermediate/DataStore', short: 'DataStore', pill: '15 · DataStore', category: 'Intermediate' },
+      { id: 'topic/android_questions/intermediate/Paging3', short: 'Paging3', pill: '16 · Paging 3', category: 'Intermediate' },
+      { id: 'topic/android_questions/advanced/DependencyInjection', short: 'DependencyInjection', pill: '17 · Dependency Injection', category: 'Advanced' },
+      { id: 'topic/android_questions/advanced/Modularization', short: 'Modularization', pill: '18 · Modularization', category: 'Advanced' },
+      { id: 'topic/android_questions/advanced/Performance', short: 'Performance', pill: '19 · Performance', category: 'Advanced' },
+      { id: 'topic/android_questions/advanced/Security', short: 'Security', pill: '20 · Security', category: 'Advanced' },
+      { id: 'topic/android_questions/advanced/Testing', short: 'Testing', pill: '21 · Testing', category: 'Advanced' },
+      { id: 'topic/android_questions/advanced/CustomViews', short: 'CustomViews', pill: '22 · Custom Views', category: 'Advanced' },
+      { id: 'topic/android_questions/advanced/CICD', short: 'CICD', pill: '23 · CI/CD & Publishing', category: 'Advanced' },
+      { id: 'topic/android_questions/advanced/PlayIntegrity', short: 'PlayIntegrity', pill: '24 · Play Integrity', category: 'Advanced' },
+      { id: 'topic/android_questions/scenario_based/README', short: 'ScenariosOverview', pill: '25 · Scenarios Overview', category: 'Scenario-Based' },
+      { id: 'topic/android_questions/scenario_based/LifecycleScenarios', short: 'LifecycleScenarios', pill: '26 · Lifecycle Scenarios', category: 'Scenario-Based' },
+      { id: 'topic/android_questions/scenario_based/UIScenarios', short: 'UIScenarios', pill: '27 · UI Scenarios', category: 'Scenario-Based' },
+      { id: 'topic/android_questions/scenario_based/ArchitectureScenarios', short: 'ArchitectureScenarios', pill: '28 · Architecture Scenarios', category: 'Scenario-Based' },
+      { id: 'topic/android_questions/scenario_based/BackgroundTaskScenarios', short: 'BackgroundTaskScenarios', pill: '29 · Background Tasks', category: 'Scenario-Based' },
+      { id: 'topic/android_questions/scenario_based/NetworkingScenarios', short: 'NetworkingScenarios', pill: '30 · Networking Scenarios', category: 'Scenario-Based' },
+      { id: 'topic/android_questions/scenario_based/DebuggingScenarios', short: 'DebuggingScenarios', pill: '31 · Debugging Scenarios', category: 'Scenario-Based' },
+    ],
+  },
 };
 
 function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
@@ -310,7 +352,34 @@ function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
     .filter(Boolean);
 
   const totalLines = orderedDocs.reduce((acc, x) => acc + x.doc.lines, 0);
+  const categories = Array.from(new Set(orderedDocs.map((x) => x.category).filter(Boolean)));
   let lastCat = '';
+
+  const stickyBarHtml = config.compactFilterBar
+    ? `
+      <div class="toolbar" style="position:sticky;top:calc(var(--topbar-h) + 8px);z-index:20;background:var(--bg-elev);padding:10px 14px;border-radius:12px;border:1px solid var(--border);margin-bottom:18px;gap:10px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="chip active" data-unified-cat="ALL">All (${orderedDocs.length})</button>
+          ${categories.map((cat) => `<button class="chip" data-unified-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`).join('')}
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="unified-jump-select" class="chip" style="padding:5px 10px;max-width:220px;">
+            <option value="">Jump to section...</option>
+            ${orderedDocs.map((x) => `<option value="unified-sec-${x.short}">${escapeHtml(x.pill)} — ${escapeHtml(x.doc.title)}</option>`).join('')}
+          </select>
+          <input id="unified-filter-input" type="text" class="side-search" style="width:185px;margin:0;" placeholder="Filter sections..." />
+        </div>
+      </div>
+    `
+    : `
+      <div class="toolbar" style="position:sticky;top:calc(var(--topbar-h) + 8px);z-index:20;background:var(--bg-elev);padding:10px 14px;border-radius:12px;border:1px solid var(--border);margin-bottom:18px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          ${orderedDocs.map((x) => `
+            <button class="chip ${focusId === x.id || (!focusId && x.short === 'Overview') ? 'active' : ''}" data-unified-jump="unified-sec-${x.short}">${escapeHtml(x.pill)}</button>
+          `).join('')}
+        </div>
+      </div>
+    `;
 
   main.innerHTML = `
     <div class="prose-container">
@@ -325,21 +394,15 @@ function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
         </div>
       </div>
 
-      <div class="toolbar" style="position:sticky;top:calc(var(--topbar-h) + 8px);z-index:20;background:var(--bg-elev);padding:10px 14px;border-radius:12px;border:1px solid var(--border);margin-bottom:18px;">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          ${orderedDocs.map((x) => `
-            <button class="chip ${focusId === x.id || (!focusId && x.short === 'Overview') ? 'active' : ''}" data-unified-jump="unified-sec-${x.short}">${escapeHtml(x.pill)}</button>
-          `).join('')}
-        </div>
-      </div>
+      ${stickyBarHtml}
 
       ${orderedDocs.map((x) => {
         const conf = progress.topicConf[x.doc.id] || '';
         const showCatHeader = x.category && x.category !== lastCat;
         if (x.category) lastCat = x.category;
         return `
-          ${showCatHeader ? `<h2 style="margin:26px 0 12px;font-size:1.15rem;color:var(--accent-ink);border-bottom:1px solid var(--border);padding-bottom:6px;">${escapeHtml(x.category)}</h2>` : ''}
-          <section id="unified-sec-${x.short}" class="card" style="margin-bottom:20px;scroll-margin-top:128px;">
+          ${showCatHeader ? `<h2 class="unified-cat-header" data-cat-header="${escapeHtml(x.category)}" style="margin:26px 0 12px;font-size:1.15rem;color:var(--accent-ink);border-bottom:1px solid var(--border);padding-bottom:6px;">${escapeHtml(x.category)}</h2>` : ''}
+          <section id="unified-sec-${x.short}" class="card unified-section" data-cat="${escapeHtml(x.category || '')}" data-search="${escapeHtml(`${x.pill} ${x.doc.title} ${x.category} ${x.doc.sourcePath}`.toLowerCase())}" style="margin-bottom:20px;scroll-margin-top:128px;">
             <div class="pane-header" style="flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="badge badge-indigo">${escapeHtml(x.pill)}</span>
@@ -376,6 +439,51 @@ function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+
+  if (config.compactFilterBar) {
+    let activeCat = 'ALL';
+    let filterText = '';
+    const applyCompactFilters = () => {
+      const visibleCats = new Set();
+      main.querySelectorAll('.unified-section').forEach((sec) => {
+        const catOk = activeCat === 'ALL' || sec.dataset.cat === activeCat;
+        const textOk = !filterText || sec.dataset.search.includes(filterText);
+        const show = catOk && textOk;
+        sec.style.display = show ? '' : 'none';
+        if (show && sec.dataset.cat) visibleCats.add(sec.dataset.cat);
+      });
+      main.querySelectorAll('.unified-cat-header').forEach((h) => {
+        h.style.display = visibleCats.has(h.dataset.catHeader) ? '' : 'none';
+      });
+    };
+
+    main.querySelectorAll('[data-unified-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.unifiedCat;
+        main.querySelectorAll('[data-unified-cat]').forEach((b) => b.classList.toggle('active', b === btn));
+        applyCompactFilters();
+      });
+    });
+
+    main.querySelector('#unified-filter-input')?.addEventListener('input', (e) => {
+      filterText = e.target.value.trim().toLowerCase();
+      applyCompactFilters();
+    });
+
+    main.querySelector('#unified-jump-select')?.addEventListener('change', (e) => {
+      const targetId = e.target.value;
+      if (!targetId) return;
+      if (activeCat !== 'ALL' || filterText) {
+        activeCat = 'ALL';
+        filterText = '';
+        main.querySelectorAll('[data-unified-cat]').forEach((b) => b.classList.toggle('active', b.dataset.unifiedCat === 'ALL'));
+        const inp = main.querySelector('#unified-filter-input');
+        if (inp) inp.value = '';
+        applyCompactFilters();
+      }
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   main.querySelectorAll('[data-unified-conf]').forEach((btn) => {
     btn.addEventListener('click', () => {
