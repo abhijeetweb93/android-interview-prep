@@ -16,7 +16,7 @@ const KEYWORDS = new Set([
   'suspend', 'inline', 'reified', 'crossinline', 'noinline', 'lateinit', 'by', 'typealias',
   'true', 'false', 'null', 'this', 'super', 'void', 'static', 'final', 'extends',
   'implements', 'new', 'throws', 'synchronized', 'volatile', 'async', 'await', 'const',
-  'let', 'def', 'yield', 'switch', 'case', 'default'
+  'let', 'def', 'yield', 'switch', 'case', 'default', 'get', 'set'
 ]);
 
 const TYPES = new Set([
@@ -24,6 +24,7 @@ const TYPES = new Set([
   'IntArray', 'LongArray', 'CharArray', 'BooleanArray', 'Array', 'List', 'MutableList',
   'Set', 'MutableSet', 'HashSet', 'Map', 'MutableMap', 'HashMap', 'ArrayDeque',
   'PriorityQueue', 'Pair', 'Triple', 'ListNode', 'TreeNode', 'DListNode', 'Node',
+  'double', 'Exception',
   'ViewModel', 'LiveData', 'StateFlow', 'MutableStateFlow', 'Flow', 'CoroutineScope',
   'Job', 'Deferred', 'Bundle', 'Context', 'Activity', 'Fragment', 'Composable', 'Modifier'
 ]);

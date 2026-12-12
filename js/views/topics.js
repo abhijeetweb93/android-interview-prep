@@ -296,6 +296,7 @@ const UNIFIED_TRACK_CONFIG = {
       { id: 'topic/oops/polymorphism', short: 'Polymorphism', pill: '4 · Polymorphism', category: 'Core OOP Pillars' },
       { id: 'topic/oops/interface_vs_abstract', short: 'InterfaceVsAbstract', pill: '5 · Interface vs Abstract', category: 'Design Comparison' },
       { id: 'topic/oops/realtime_shopping', short: 'ShoppingApp', pill: '6 · Shopping App (Kotlin)', category: 'Real-Time Application' },
+      { id: 'topic/oops/realtime_flutter', short: 'ShoppingFlutter', pill: '7 · Shopping App (Flutter)', category: 'Real-Time Application' },
     ],
   },
 };
