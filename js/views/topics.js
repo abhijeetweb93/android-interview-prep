@@ -312,8 +312,21 @@ function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
   const totalLines = orderedDocs.reduce((acc, x) => acc + x.doc.lines, 0);
   let lastCat = '';
 
+  const coreTrackTabs = [
+    { track: 'oops', label: '1. OOPs', href: '#/oops' },
+    { track: 'solid', label: '2. SOLID Principles', href: '#/topics/solid' },
+    { track: 'design_patterns', label: '3. Design Patterns', href: '#/topics/design_patterns' },
+    { track: 'architectural_patterns', label: '4. Architectural Patterns', href: '#/topics/architectural_patterns' },
+  ];
+
   main.innerHTML = `
     <div class="prose-container">
+      <div class="tabs" style="margin-bottom:14px;flex-wrap:wrap;display:flex;width:fit-content;">
+        ${coreTrackTabs.map((t) => `
+          <a href="${t.href}" class="tab-btn ${trackMeta.track === t.track ? 'active' : ''}" style="text-decoration:none;">${t.label}</a>
+        `).join('')}
+      </div>
+
       <div class="problem-header">
         <div>
           <h1 style="margin:0;font-size:1.6rem;">${config.heading}</h1>
