@@ -32,8 +32,8 @@ export async function renderTopics(main, sidebar, routeParam, query) {
   const chunk = await getTopicChunk(activeTrack);
   const trackMeta = tracks.find((t) => t.track === activeTrack);
 
-  if (activeTrack === 'solid') {
-    renderSolidUnified(main, chunk, trackMeta, activeDocId);
+  if (UNIFIED_TRACK_CONFIG[activeTrack]) {
+    renderUnifiedTrack(main, chunk, trackMeta, activeDocId, UNIFIED_TRACK_CONFIG[activeTrack]);
     return;
   }
 
@@ -234,17 +234,45 @@ function renderTopicReader(main, doc, trackMeta, siblings) {
   renderDoc();
 }
 
-function renderSolidUnified(main, chunk, trackMeta, focusId) {
-  const order = [
-    { id: 'topic/solid/README', short: 'Overview', pill: 'Overview' },
-    { id: 'topic/solid/S', short: 'S', pill: 'S · SRP' },
-    { id: 'topic/solid/O', short: 'O', pill: 'O · OCP' },
-    { id: 'topic/solid/L', short: 'L', pill: 'L · LSP' },
-    { id: 'topic/solid/I', short: 'I', pill: 'I · ISP' },
-    { id: 'topic/solid/D', short: 'D', pill: 'D · DIP' },
-  ];
+const UNIFIED_TRACK_CONFIG = {
+  solid: {
+    heading: '🧱 SOLID Principles — Complete Guide (S · O · L · I · D)',
+    subtitle: 'All 5 Principles on One Page',
+    noteKey: 'topic/solid/all',
+    noteTitle: '📝 SOLID Personal Notes',
+    notePlaceholder: 'Summarize key SOLID takeaways and Android/Kotlin examples...',
+    order: [
+      { id: 'topic/solid/README', short: 'Overview', pill: 'Overview' },
+      { id: 'topic/solid/S', short: 'S', pill: 'S · SRP' },
+      { id: 'topic/solid/O', short: 'O', pill: 'O · OCP' },
+      { id: 'topic/solid/L', short: 'L', pill: 'L · LSP' },
+      { id: 'topic/solid/I', short: 'I', pill: 'I · ISP' },
+      { id: 'topic/solid/D', short: 'D', pill: 'D · DIP' },
+    ],
+  },
+  design_patterns: {
+    heading: '🧩 Design Patterns — Complete Kotlin Guide',
+    subtitle: 'All Patterns on One Page',
+    noteKey: 'topic/design_patterns/all',
+    noteTitle: '📝 Design Patterns Personal Notes',
+    notePlaceholder: 'Summarize Creational, Structural, Behavioral, and Android MVVM notes...',
+    order: [
+      { id: 'topic/design_patterns/README', short: 'Overview', pill: 'Overview' },
+      { id: 'topic/design_patterns/singleton', short: 'Singleton', pill: '1 · Singleton' },
+      { id: 'topic/design_patterns/builder', short: 'Builder', pill: '2 · Builder' },
+      { id: 'topic/design_patterns/factory', short: 'Factory', pill: '3 · Factory' },
+      { id: 'topic/design_patterns/adapter', short: 'Adapter', pill: '4 · Adapter' },
+      { id: 'topic/design_patterns/decorator', short: 'Decorator', pill: '5 · Decorator' },
+      { id: 'topic/design_patterns/observer', short: 'Observer', pill: '6 · Observer' },
+      { id: 'topic/design_patterns/strategy', short: 'Strategy', pill: '7 · Strategy' },
+      { id: 'topic/design_patterns/facade', short: 'Facade', pill: '8 · Facade' },
+      { id: 'topic/design_patterns/mvc_mvvm', short: 'MVVM', pill: '9 · MVC & MVVM' },
+    ],
+  },
+};
 
-  const orderedDocs = order
+function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
+  const orderedDocs = config.order
     .map((o) => {
       const doc = chunk.items.find((d) => d.id === o.id);
       return doc ? { ...o, doc } : null;
@@ -257,10 +285,10 @@ function renderSolidUnified(main, chunk, trackMeta, focusId) {
     <div class="prose-container">
       <div class="problem-header">
         <div>
-          <h1 style="margin:0;font-size:1.6rem;">🧱 SOLID Principles — Complete Guide (S · O · L · I · D)</h1>
+          <h1 style="margin:0;font-size:1.6rem;">${config.heading}</h1>
           <div class="problem-meta">
             <span class="badge badge-accent">${escapeHtml(trackMeta.label)}</span>
-            <span class="badge badge-indigo">All 5 Principles on One Page</span>
+            <span class="badge badge-indigo">${escapeHtml(config.subtitle)}</span>
             <span class="badge badge-neutral">${totalLines.toLocaleString()} lines</span>
           </div>
         </div>
@@ -269,7 +297,7 @@ function renderSolidUnified(main, chunk, trackMeta, focusId) {
       <div class="toolbar" style="position:sticky;top:calc(var(--topbar-h) + 8px);z-index:20;background:var(--bg-elev);padding:10px 14px;border-radius:12px;border:1px solid var(--border);margin-bottom:18px;">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           ${orderedDocs.map((x) => `
-            <button class="chip ${focusId === x.id || (!focusId && x.short === 'Overview') ? 'active' : ''}" data-solid-jump="solid-sec-${x.short}">${escapeHtml(x.pill)}</button>
+            <button class="chip ${focusId === x.id || (!focusId && x.short === 'Overview') ? 'active' : ''}" data-unified-jump="unified-sec-${x.short}">${escapeHtml(x.pill)}</button>
           `).join('')}
         </div>
       </div>
@@ -277,16 +305,16 @@ function renderSolidUnified(main, chunk, trackMeta, focusId) {
       ${orderedDocs.map((x) => {
         const conf = progress.topicConf[x.doc.id] || '';
         return `
-          <section id="solid-sec-${x.short}" class="card" style="margin-bottom:20px;scroll-margin-top:128px;">
+          <section id="unified-sec-${x.short}" class="card" style="margin-bottom:20px;scroll-margin-top:128px;">
             <div class="pane-header" style="flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="badge badge-indigo">${escapeHtml(x.pill)}</span>
                 <span class="muted small">${x.doc.lines} lines · <code>${escapeHtml(x.doc.sourcePath)}</code></span>
               </div>
               <div class="status-group">
-                <button class="status-btn ${conf === 'known' ? 'active' : ''}" data-solid-conf="known" data-docid="${escapeHtml(x.doc.id)}">🔵 Known</button>
-                <button class="status-btn ${conf === 'fuzzy' ? 'active' : ''}" data-solid-conf="fuzzy" data-docid="${escapeHtml(x.doc.id)}">🟡 Fuzzy</button>
-                <button class="status-btn ${conf === 'unknown' ? 'active' : ''}" data-solid-conf="unknown" data-docid="${escapeHtml(x.doc.id)}">❓ Unknown</button>
+                <button class="status-btn ${conf === 'known' ? 'active' : ''}" data-unified-conf="known" data-docid="${escapeHtml(x.doc.id)}">🔵 Known</button>
+                <button class="status-btn ${conf === 'fuzzy' ? 'active' : ''}" data-unified-conf="fuzzy" data-docid="${escapeHtml(x.doc.id)}">🟡 Fuzzy</button>
+                <button class="status-btn ${conf === 'unknown' ? 'active' : ''}" data-unified-conf="unknown" data-docid="${escapeHtml(x.doc.id)}">❓ Unknown</button>
               </div>
             </div>
             ${renderMarkdown(x.doc.md, { contextPath: x.doc.sourcePath })}
@@ -296,38 +324,38 @@ function renderSolidUnified(main, chunk, trackMeta, focusId) {
 
       <div class="card">
         <div class="pane-header">
-          <strong>📝 SOLID Personal Notes</strong>
-          <span class="muted small" id="solid-note-state">Auto-saved locally</span>
+          <strong>${config.noteTitle}</strong>
+          <span class="muted small" id="unified-note-state">Auto-saved locally</span>
         </div>
-        <textarea id="solid-notes-box" rows="6" style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:inherit;font-size:0.94rem;" placeholder="Summarize key SOLID takeaways and Android/Kotlin examples...">${escapeHtml(progress.notes['topic/solid/all'] || '')}</textarea>
+        <textarea id="unified-notes-box" rows="6" style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:inherit;font-size:0.94rem;" placeholder="${escapeHtml(config.notePlaceholder)}">${escapeHtml(progress.notes[config.noteKey] || '')}</textarea>
       </div>
     </div>
   `;
 
   attachMarkdownHandlers(main);
 
-  main.querySelectorAll('[data-solid-jump]').forEach((btn) => {
+  main.querySelectorAll('[data-unified-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      main.querySelectorAll('[data-solid-jump]').forEach((b) => b.classList.toggle('active', b === btn));
-      const el = document.getElementById(btn.dataset.solidJump);
+      main.querySelectorAll('[data-unified-jump]').forEach((b) => b.classList.toggle('active', b === btn));
+      const el = document.getElementById(btn.dataset.unifiedJump);
       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
-  main.querySelectorAll('[data-solid-conf]').forEach((btn) => {
+  main.querySelectorAll('[data-unified-conf]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const docId = btn.dataset.docid;
-      setTopicConf(docId, btn.dataset.solidConf);
+      setTopicConf(docId, btn.dataset.unifiedConf);
       const cur = progress.topicConf[docId] || '';
-      btn.parentElement.querySelectorAll('[data-solid-conf]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.solidConf === cur);
+      btn.parentElement.querySelectorAll('[data-unified-conf]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.unifiedConf === cur);
       });
     });
   });
 
-  main.querySelector('#solid-notes-box')?.addEventListener('input', (e) => {
-    setNote('topic/solid/all', e.target.value);
-    const st = main.querySelector('#solid-note-state');
+  main.querySelector('#unified-notes-box')?.addEventListener('input', (e) => {
+    setNote(config.noteKey, e.target.value);
+    const st = main.querySelector('#unified-note-state');
     if (st) st.textContent = 'Saved ✓';
   });
 
@@ -335,7 +363,7 @@ function renderSolidUnified(main, chunk, trackMeta, focusId) {
     const matched = orderedDocs.find((x) => x.id === focusId);
     if (matched) {
       setTimeout(() => {
-        document.getElementById(`solid-sec-${matched.short}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById(`unified-sec-${matched.short}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 40);
     }
   }
