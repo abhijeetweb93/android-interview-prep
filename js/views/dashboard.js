@@ -78,7 +78,7 @@ export async function renderDashboard(main, sidebar) {
       <section class="hero-banner">
         <div>
           <h1>Android &amp; DSA Interview Prep Studio</h1>
-          <p>Unified across all <strong>${manifest.stats.branches} branches</strong> of <code>sangilimurugan492/DSA-Learning</code> — ${totalDsa} Kotlin DSA problems, ${manifest.stats.topicFiles} Mobile &amp; System Design guides (${manifest.stats.topicQuestions.toLocaleString()}+ Q&amp;As), and structured 24-week &amp; 12-week roadmaps.</p>
+          <p>${totalDsa} Kotlin DSA problems, ${manifest.stats.topicFiles} Mobile &amp; System Design guides (${manifest.stats.topicQuestions.toLocaleString()}+ Q&amp;As), and structured 24-week &amp; 12-week interview roadmaps.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <a href="#/plans" class="btn btn-primary">Open Study Plan</a>

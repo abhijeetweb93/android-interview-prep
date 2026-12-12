@@ -1,6 +1,6 @@
 # AndroidPrep Studio — DSA & Mobile Interview Prep Website
 
-A full-featured, static-ready interview preparation studio compiled from **all 8 branches** of [`sangilimurugan492/DSA-Learning`](https://github.com/sangilimurugan492/DSA-Learning) (using `24_weeks_plan` as the unified superset alongside branch lineage tracking).
+A full-featured, static-ready interview preparation studio for Android, Kotlin, Jetpack Compose, Mobile System Design, and Pattern-Wise DSA.
 
 ## Features
 - **267 Kotlin DSA Problems + 19 DSA Theory Guides**: Pattern-wise browser, progressive `<details>` hints, side-by-side Brute Force → Optimal explanation & syntax-highlighted Kotlin code, personal notes, and status tracking (`🧠 Solo`, `💡 Hint`, `📖 Reviewed`, `🏆 Mastered`).
@@ -18,7 +18,7 @@ python3 -m http.server 8080
 ```
 Then open `http://localhost:8080`.
 
-## Rebuild Data from Repo
+## Rebuild Data
 ```bash
-python3 scripts/build_data.py --source /path/to/DSA-Learning --git-dir /path/to/DSA-Learning/.git
+python3 scripts/build_data.py --source /path/to/source-repo
 ```

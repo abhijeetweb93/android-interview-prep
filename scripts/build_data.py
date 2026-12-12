@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Builds structured JSON data chunks for the Android & DSA Interview Prep Studio
-from the sangilimurugan492/DSA-Learning repository (all branches inspected,
-24_weeks_plan as unified superset + branch lineage metadata).
+from a local DSA & Mobile Interview source repository.
 """
 
 import argparse
@@ -12,8 +11,8 @@ import re
 import subprocess
 from pathlib import Path
 
-DEFAULT_SOURCE = "/Users/power/.gemini/antigravity/brain/57ff5543-8d6b-44cb-bfa2-1c4162be6e1a/scratch/dsa-ref"
-DEFAULT_GIT_DIR = "/Users/power/.gemini/antigravity/brain/57ff5543-8d6b-44cb-bfa2-1c4162be6e1a/scratch/DSA-Learning.git"
+DEFAULT_SOURCE = "."
+DEFAULT_GIT_DIR = ""
 DEFAULT_OUT = Path(__file__).resolve().parent.parent / "data"
 
 TOPIC_TRACKS = [
@@ -739,7 +738,6 @@ def build(source_dir: Path, git_dir: str, out_dir: Path):
 
     branches = collect_branch_lineage(git_dir)
     manifest = {
-        "repo": "https://github.com/sangilimurugan492/DSA-Learning",
         "stats": {
             "dsaProblems": total_dsa_problems,
             "dsaTheory": len(theory_items),
