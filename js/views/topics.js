@@ -266,7 +266,6 @@ const UNIFIED_TRACK_CONFIG = {
       { id: 'topic/design_patterns/facade', short: 'Facade', pill: '6 · Facade', category: 'Structural Patterns' },
       { id: 'topic/design_patterns/observer', short: 'Observer', pill: '7 · Observer', category: 'Behavioral Patterns' },
       { id: 'topic/design_patterns/strategy', short: 'Strategy', pill: '8 · Strategy', category: 'Behavioral Patterns' },
-      { id: 'topic/design_patterns/mvc_mvvm', short: 'MVVM', pill: '9 · MVC & MVVM', category: 'Architectural Patterns' },
     ],
   },
   architectural_patterns: {
