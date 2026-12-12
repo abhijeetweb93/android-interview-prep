@@ -237,36 +237,36 @@ function renderTopicReader(main, doc, trackMeta, siblings) {
 const UNIFIED_TRACK_CONFIG = {
   solid: {
     heading: '🧱 SOLID Principles — Complete Guide (S · O · L · I · D)',
-    subtitle: 'All 5 Principles on One Page',
+    subtitle: 'All 5 Principles in Sequence',
     noteKey: 'topic/solid/all',
     noteTitle: '📝 SOLID Personal Notes',
     notePlaceholder: 'Summarize key SOLID takeaways and Android/Kotlin examples...',
     order: [
-      { id: 'topic/solid/README', short: 'Overview', pill: 'Overview' },
-      { id: 'topic/solid/S', short: 'S', pill: 'S · SRP' },
-      { id: 'topic/solid/O', short: 'O', pill: 'O · OCP' },
-      { id: 'topic/solid/L', short: 'L', pill: 'L · LSP' },
-      { id: 'topic/solid/I', short: 'I', pill: 'I · ISP' },
-      { id: 'topic/solid/D', short: 'D', pill: 'D · DIP' },
+      { id: 'topic/solid/README', short: 'Overview', pill: 'Overview', category: '' },
+      { id: 'topic/solid/S', short: 'S', pill: '1 · S (SRP)', category: '1. Single Responsibility' },
+      { id: 'topic/solid/O', short: 'O', pill: '2 · O (OCP)', category: '2. Open / Closed' },
+      { id: 'topic/solid/L', short: 'L', pill: '3 · L (LSP)', category: '3. Liskov Substitution' },
+      { id: 'topic/solid/I', short: 'I', pill: '4 · I (ISP)', category: '4. Interface Segregation' },
+      { id: 'topic/solid/D', short: 'D', pill: '5 · D (DIP)', category: '5. Dependency Inversion' },
     ],
   },
   design_patterns: {
     heading: '🧩 Design Patterns — Complete Kotlin Guide',
-    subtitle: 'All Patterns on One Page',
+    subtitle: 'Organized by Category in Sequence',
     noteKey: 'topic/design_patterns/all',
     noteTitle: '📝 Design Patterns Personal Notes',
     notePlaceholder: 'Summarize Creational, Structural, Behavioral, and Android MVVM notes...',
     order: [
-      { id: 'topic/design_patterns/README', short: 'Overview', pill: 'Overview' },
-      { id: 'topic/design_patterns/singleton', short: 'Singleton', pill: '1 · Singleton' },
-      { id: 'topic/design_patterns/builder', short: 'Builder', pill: '2 · Builder' },
-      { id: 'topic/design_patterns/factory', short: 'Factory', pill: '3 · Factory' },
-      { id: 'topic/design_patterns/adapter', short: 'Adapter', pill: '4 · Adapter' },
-      { id: 'topic/design_patterns/decorator', short: 'Decorator', pill: '5 · Decorator' },
-      { id: 'topic/design_patterns/observer', short: 'Observer', pill: '6 · Observer' },
-      { id: 'topic/design_patterns/strategy', short: 'Strategy', pill: '7 · Strategy' },
-      { id: 'topic/design_patterns/facade', short: 'Facade', pill: '8 · Facade' },
-      { id: 'topic/design_patterns/mvc_mvvm', short: 'MVVM', pill: '9 · MVC & MVVM' },
+      { id: 'topic/design_patterns/README', short: 'Overview', pill: 'Overview', category: '' },
+      { id: 'topic/design_patterns/singleton', short: 'Singleton', pill: '1 · Singleton', category: 'Creational Patterns' },
+      { id: 'topic/design_patterns/builder', short: 'Builder', pill: '2 · Builder', category: 'Creational Patterns' },
+      { id: 'topic/design_patterns/factory', short: 'Factory', pill: '3 · Factory', category: 'Creational Patterns' },
+      { id: 'topic/design_patterns/adapter', short: 'Adapter', pill: '4 · Adapter', category: 'Structural Patterns' },
+      { id: 'topic/design_patterns/decorator', short: 'Decorator', pill: '5 · Decorator', category: 'Structural Patterns' },
+      { id: 'topic/design_patterns/facade', short: 'Facade', pill: '6 · Facade', category: 'Structural Patterns' },
+      { id: 'topic/design_patterns/observer', short: 'Observer', pill: '7 · Observer', category: 'Behavioral Patterns' },
+      { id: 'topic/design_patterns/strategy', short: 'Strategy', pill: '8 · Strategy', category: 'Behavioral Patterns' },
+      { id: 'topic/design_patterns/mvc_mvvm', short: 'MVVM', pill: '9 · MVC & MVVM', category: 'Architectural Patterns' },
     ],
   },
   architectural_patterns: {
@@ -276,10 +276,10 @@ const UNIFIED_TRACK_CONFIG = {
     noteTitle: '📝 Architectural Patterns Personal Notes',
     notePlaceholder: 'Summarize MVP vs MVVM vs Clean Architecture trade-offs for interviews...',
     order: [
-      { id: 'topic/architectural_patterns/README', short: 'Overview', pill: 'Overview' },
-      { id: 'topic/architectural_patterns/mvp', short: 'MVP', pill: '1 · MVP' },
-      { id: 'topic/architectural_patterns/mvvm', short: 'MVVM', pill: '2 · MVVM' },
-      { id: 'topic/architectural_patterns/clean_architecture', short: 'Clean', pill: '3 · Clean Architecture' },
+      { id: 'topic/architectural_patterns/README', short: 'Overview', pill: 'Overview', category: '' },
+      { id: 'topic/architectural_patterns/mvp', short: 'MVP', pill: '1 · MVP', category: 'Presentation Pattern' },
+      { id: 'topic/architectural_patterns/mvvm', short: 'MVVM', pill: '2 · MVVM', category: 'Reactive Presentation Pattern' },
+      { id: 'topic/architectural_patterns/clean_architecture', short: 'Clean', pill: '3 · Clean Architecture', category: 'Layered Domain Architecture' },
     ],
   },
 };
@@ -293,6 +293,7 @@ function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
     .filter(Boolean);
 
   const totalLines = orderedDocs.reduce((acc, x) => acc + x.doc.lines, 0);
+  let lastCat = '';
 
   main.innerHTML = `
     <div class="prose-container">
@@ -317,11 +318,15 @@ function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
 
       ${orderedDocs.map((x) => {
         const conf = progress.topicConf[x.doc.id] || '';
+        const showCatHeader = x.category && x.category !== lastCat;
+        if (x.category) lastCat = x.category;
         return `
+          ${showCatHeader ? `<h2 style="margin:26px 0 12px;font-size:1.15rem;color:var(--accent-ink);border-bottom:1px solid var(--border);padding-bottom:6px;">${escapeHtml(x.category)}</h2>` : ''}
           <section id="unified-sec-${x.short}" class="card" style="margin-bottom:20px;scroll-margin-top:128px;">
             <div class="pane-header" style="flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="badge badge-indigo">${escapeHtml(x.pill)}</span>
+                ${x.category ? `<span class="badge badge-neutral">${escapeHtml(x.category)}</span>` : ''}
                 <span class="muted small">${x.doc.lines} lines · <code>${escapeHtml(x.doc.sourcePath)}</code></span>
               </div>
               <div class="status-group">
