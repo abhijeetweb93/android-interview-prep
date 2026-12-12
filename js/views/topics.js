@@ -282,6 +282,22 @@ const UNIFIED_TRACK_CONFIG = {
       { id: 'topic/architectural_patterns/clean_architecture', short: 'Clean', pill: '3 · Clean Architecture', category: 'Layered Domain Architecture' },
     ],
   },
+  oops: {
+    heading: '🧬 OOPs — Object-Oriented Programming in Kotlin',
+    subtitle: '4 Pillars · Polymorphism · Interface vs Abstract · Shopping App',
+    noteKey: 'topic/oops/all',
+    noteTitle: '📝 OOPs Personal Notes',
+    notePlaceholder: 'Summarize Encapsulation, Inheritance, Abstraction, Polymorphism notes...',
+    order: [
+      { id: 'topic/oops/README', short: 'Overview', pill: 'Overview', category: '' },
+      { id: 'topic/oops/encapsulation', short: 'Encapsulation', pill: '1 · Encapsulation', category: 'Core OOP Pillars' },
+      { id: 'topic/oops/inheritance', short: 'Inheritance', pill: '2 · Inheritance', category: 'Core OOP Pillars' },
+      { id: 'topic/oops/abstraction', short: 'Abstraction', pill: '3 · Abstraction', category: 'Core OOP Pillars' },
+      { id: 'topic/oops/polymorphism', short: 'Polymorphism', pill: '4 · Polymorphism', category: 'Core OOP Pillars' },
+      { id: 'topic/oops/interface_vs_abstract', short: 'InterfaceVsAbstract', pill: '5 · Interface vs Abstract', category: 'Design Comparison' },
+      { id: 'topic/oops/realtime_shopping', short: 'ShoppingApp', pill: '6 · Shopping App (Kotlin)', category: 'Real-Time Application' },
+    ],
+  },
 };
 
 function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {

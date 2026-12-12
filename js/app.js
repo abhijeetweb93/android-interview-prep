@@ -98,6 +98,8 @@ async function route() {
       await renderDsa(main, sidebar, param, query);
     } else if (section === 'topics') {
       await renderTopics(main, sidebar, param, query);
+    } else if (section === 'oops') {
+      await renderTopics(main, sidebar, 'oops', query);
     } else if (section === 'plans') {
       await renderPlans(main, sidebar, param, query);
     } else if (section === 'practice') {
