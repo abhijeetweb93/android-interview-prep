@@ -1116,6 +1116,73 @@ const NESTED_TAB_TRACK_CONFIG = {
       },
     ],
   },
+  webrtc_questions: {
+    groups: [
+      {
+        key: 'topics',
+        label: '📡 WebRTC Topics',
+        items: [
+          { id: 'topic/webrtc_questions/WebRTCBasics', label: 'WebRTC Basics' },
+          { id: 'topic/webrtc_questions/AndroidWebRTC', label: 'Android WebRTC Implementation' },
+          { id: 'topic/webrtc_questions/WebRTCScenarios', label: 'WebRTC Scenarios' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/webrtc_questions/README', label: 'WebRTC Overview' },
+        ],
+      },
+    ],
+  },
+  github_questions: {
+    groups: [
+      {
+        key: 'topics',
+        label: '🌿 Git & GitHub Topics',
+        items: [
+          { id: 'topic/github_questions/GitBasics', label: 'Git Basics' },
+          { id: 'topic/github_questions/Branching', label: 'Branching' },
+          { id: 'topic/github_questions/GitWorkflow', label: 'Git Workflow' },
+          { id: 'topic/github_questions/PullRequests', label: 'Pull Requests' },
+          { id: 'topic/github_questions/GitHubActions', label: 'GitHub Actions for Android' },
+          { id: 'topic/github_questions/ScenarioBased', label: 'Scenario-Based Questions' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/github_questions/README', label: 'GitHub & Git Overview' },
+        ],
+      },
+    ],
+  },
+  behavioral_questions: {
+    groups: [
+      {
+        key: 'stories',
+        label: '🎤 STAR Story Banks',
+        items: [
+          { id: 'topic/behavioral_questions/GeneralBehavioralQuestions', label: 'General Behavioral (STAR)' },
+          { id: 'topic/behavioral_questions/AndroidBehavioralQuestions', label: 'Android Behavioral (STAR)' },
+          { id: 'topic/behavioral_questions/ComposeBehavioralQuestions', label: 'Compose Behavioral (STAR)' },
+          { id: 'topic/behavioral_questions/KotlinBehavioralQuestions', label: 'Kotlin Behavioral (STAR)' },
+          { id: 'topic/behavioral_questions/JavaBehavioralQuestions', label: 'Java Behavioral (STAR)' },
+          { id: 'topic/behavioral_questions/FlutterBehavioralQuestions', label: 'Flutter Behavioral (STAR)' },
+          { id: 'topic/behavioral_questions/critical_issues_star_report', label: 'Critical Issues STAR Report' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/behavioral_questions/README', label: 'Behavioral Overview' },
+        ],
+      },
+    ],
+  },
 };
 
 function renderNestedTabbedTrack(main, chunk, trackMeta, focusId, config) {
