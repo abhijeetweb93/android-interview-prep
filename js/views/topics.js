@@ -796,6 +796,80 @@ const NESTED_TAB_TRACK_CONFIG = {
       },
     ],
   },
+  system_design: {
+    groups: [
+      {
+        key: 'core',
+        label: '🧱 Core Foundations',
+        items: [
+          { id: 'topic/system_design/README', label: 'System Design Overview' },
+          { id: 'topic/system_design/STUDY_ROADMAP', label: 'Study Roadmap' },
+          { id: 'topic/system_design/fundamentals/README', label: 'Fundamentals' },
+          { id: 'topic/system_design/components/README', label: 'Components' },
+          { id: 'topic/system_design/estimation/README', label: 'Estimation' },
+          { id: 'topic/system_design/patterns/README', label: 'Patterns' },
+          { id: 'topic/system_design/interview/README', label: 'Interview Guide' },
+        ],
+      },
+      {
+        key: 'mobile',
+        label: '📱 Mobile System Design',
+        items: [
+          { id: 'topic/system_design/mobile/README', label: 'Mobile Design Overview' },
+          { id: 'topic/system_design/mobile/Mobile_System_Design_Interview_Guide', label: 'Interview Complete Guide' },
+          { id: 'topic/system_design/mobile/Mobile_System_Design_Cheat_Sheet', label: 'One-Page Cheat Sheet' },
+          { id: 'topic/system_design/mobile/example_chat_app_design', label: 'Chat App (WhatsApp)' },
+          { id: 'topic/system_design/mobile/example_social_media_feed_design', label: 'Social Media Feed' },
+          { id: 'topic/system_design/mobile/example_video_streaming_app_design', label: 'Video Streaming (YouTube)' },
+          { id: 'topic/system_design/mobile/example_ecommerce_app_design', label: 'E-Commerce App' },
+          { id: 'topic/system_design/mobile/example_food_delivery_app_design', label: 'Food Delivery (Swiggy)' },
+          { id: 'topic/system_design/mobile/example_ride_sharing_app_design', label: 'Ride-Sharing (Uber)' },
+          { id: 'topic/system_design/mobile/example_payment_app_design', label: 'Payment App (GPay/PhonePe)' },
+          { id: 'topic/system_design/mobile/example_notification_system_design', label: 'Notification System' },
+          { id: 'topic/system_design/mobile/example_offline_first_app_design', label: 'Offline-First App' },
+          { id: 'topic/system_design/mobile/example_job_search_app_design', label: 'Job Search App' },
+        ],
+      },
+      {
+        key: 'payment_impl',
+        label: '💳 Payment Implementation',
+        items: [
+          { id: 'topic/system_design/mobile/payment_implementation/README', label: 'Payment Impl Overview' },
+          { id: 'topic/system_design/mobile/payment_implementation/Mobile_Payment_Implementation_Topics', label: 'Important Topics' },
+          { id: 'topic/system_design/mobile/payment_implementation/Mobile_Payment_Flows', label: 'End-to-End Flows' },
+          { id: 'topic/system_design/mobile/payment_implementation/Mobile_Payment_Code_Examples', label: 'Code Examples' },
+        ],
+      },
+      {
+        key: 'playbook',
+        label: '🎯 Interview Playbook',
+        items: [
+          { id: 'topic/system_design/mobile_interview_playbook/README', label: 'Playbook Overview' },
+          { id: 'topic/system_design/mobile_interview_playbook/00_Interview_Answer_Template', label: '00 · Master Answer Template' },
+          { id: 'topic/system_design/mobile_interview_playbook/01_Ecommerce_App_Answer', label: '01 · E-Commerce App' },
+          { id: 'topic/system_design/mobile_interview_playbook/02_Chat_App_Answer', label: '02 · Chat App' },
+          { id: 'topic/system_design/mobile_interview_playbook/03_Food_Delivery_App_Answer', label: '03 · Food Delivery App' },
+          { id: 'topic/system_design/mobile_interview_playbook/04_Ride_Sharing_App_Answer', label: '04 · Ride-Sharing App' },
+          { id: 'topic/system_design/mobile_interview_playbook/05_Social_Media_Feed_Answer', label: '05 · Social Media Feed' },
+          { id: 'topic/system_design/mobile_interview_playbook/06_Video_Streaming_App_Answer', label: '06 · Video Streaming App' },
+          { id: 'topic/system_design/mobile_interview_playbook/07_Payment_App_Answer', label: '07 · Payment App' },
+          { id: 'topic/system_design/mobile_interview_playbook/08_Notification_System_Answer', label: '08 · Notification System' },
+          { id: 'topic/system_design/mobile_interview_playbook/09_Job_Search_App_Answer', label: '09 · Job Search App' },
+          { id: 'topic/system_design/mobile_interview_playbook/10_Offline_First_App_Answer', label: '10 · Offline-First App' },
+          { id: 'topic/system_design/mobile_interview_playbook/11_Udemy_Like_App_Features', label: '11 · Udemy App Features' },
+          { id: 'topic/system_design/mobile_interview_playbook/12_Udemy_Like_App_Design_Answer', label: '12 · Udemy Design Answer' },
+          { id: 'topic/system_design/mobile_interview_playbook/13_Udemy_Like_App_Architecture', label: '13 · Udemy Architecture' },
+        ],
+      },
+      {
+        key: 'case_studies',
+        label: '🌐 Backend Case Studies',
+        items: [
+          { id: 'topic/system_design/case_studies/README', label: 'Classic Case Studies' },
+        ],
+      },
+    ],
+  },
 };
 
 function renderNestedTabbedTrack(main, chunk, trackMeta, focusId, config) {
