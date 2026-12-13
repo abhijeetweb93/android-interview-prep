@@ -505,9 +505,11 @@ function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
   if (focusId) {
     const matched = orderedDocs.find((x) => x.id === focusId);
     if (matched) {
-      setTimeout(() => {
-        document.getElementById(`unified-sec-${matched.short}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 40);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.getElementById(`unified-sec-${matched.short}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
     }
   }
 }

@@ -64,14 +64,23 @@ export function highlightCode(code, lang = 'kotlin') {
 
 function resolveLinkHref(href, contextPath = '') {
   if (!href) return '#';
-  if (/^(https?:|mailto:|#)/i.test(href)) return href;
-  // Clean relative repo references so they stay inside the app when possible
-  const clean = href.replace(/^\.\//, '').replace(/^(\.\.\/)+/, '');
-  if (clean.endsWith('.kt') || clean.endsWith('.java')) {
-    return `#/resolve-path?path=${encodeURIComponent(clean)}&ctx=${encodeURIComponent(contextPath)}`;
+  if (/^(https?:|mailto:)/i.test(href)) return href;
+  if (href.startsWith('#')) return href;
+
+  // Resolve relative repo paths cleanly against contextPath
+  let resolved = href;
+  try {
+    const base = 'https://repo.local/' + (contextPath || '').replace(/^\/+/, '');
+    const u = new URL(href, base);
+    resolved = u.pathname.replace(/^\/+/, '');
+    if (u.hash) resolved += u.hash;
+  } catch {
+    resolved = href.replace(/^\.\//, '');
   }
-  if (clean.endsWith('.md') || clean.endsWith('/')) {
-    return `#/resolve-path?path=${encodeURIComponent(clean)}&ctx=${encodeURIComponent(contextPath)}`;
+
+  const pathOnly = resolved.split('#')[0];
+  if (/\.(kt|java|md)$/i.test(pathOnly) || pathOnly.endsWith('/')) {
+    return `#/resolve-path?path=${encodeURIComponent(pathOnly)}&ctx=${encodeURIComponent(contextPath)}`;
   }
   return href;
 }
@@ -311,6 +320,18 @@ export function renderMarkdown(md, options = {}) {
 }
 
 export function attachMarkdownHandlers(container, onConfidenceChange) {
+  container.querySelectorAll('a[href^="#"]:not([href^="#/"])').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const slug = a.getAttribute('href').slice(1);
+      if (!slug) return;
+      const target = document.getElementById(slug);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
   container.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const pre = btn.parentElement.querySelector('pre');

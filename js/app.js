@@ -27,8 +27,8 @@ function parseRoute() {
 }
 
 async function resolveRepoPath(query) {
-  let target = (query.get('path') || '').replace(/\/$/, '');
-  const ctx = query.get('ctx') || '';
+  let target = (query.get('path') || '').split('#')[0].replace(/\/$/, '').replace(/^\/+/, '');
+  const ctx = (query.get('ctx') || '').replace(/^\/+/, '');
   const manifest = await getManifest();
 
   if (ctx && !target.includes('/')) {
@@ -54,13 +54,23 @@ async function resolveRepoPath(query) {
         location.hash = `#/topics/${encodeURIComponent(t.track)}`;
         return;
       }
-      const noExt = target.replace(/\.md$/, '');
-      const hit = t.items.find((i) => i.id === `topic/${noExt}` || i.id.endsWith(noExt));
+      const noExt = target.replace(/\.md$/i, '');
+      const hit = t.items.find((i) => i.id === `topic/${noExt}` || i.id.endsWith(`/${noExt}`) || i.id.endsWith(noExt));
       if (hit) {
         navigateToDocId(hit.id);
         return;
       }
       location.hash = `#/topics/${encodeURIComponent(t.track)}`;
+      return;
+    }
+  }
+
+  // Also check if target matches any topic item filename/subpath regardless of prefix
+  const noExt = target.replace(/\.md$/i, '');
+  for (const t of manifest.topicTracks) {
+    const hit = t.items.find((i) => i.id.endsWith(`/${noExt}`));
+    if (hit) {
+      navigateToDocId(hit.id);
       return;
     }
   }
@@ -107,8 +117,10 @@ async function route() {
     } else {
       await renderDashboard(main, sidebar);
     }
-    main.scrollTop = 0;
-    window.scrollTo({ top: 0 });
+    if (!query.get('id')) {
+      main.scrollTop = 0;
+      window.scrollTo({ top: 0 });
+    }
   } catch (err) {
     main.innerHTML = `
       <div class="container">
