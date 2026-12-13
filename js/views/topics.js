@@ -9,16 +9,52 @@ export async function renderTopics(main, sidebar, routeParam, query) {
     : tracks[0].track;
   const activeDocId = query.get('id');
 
+  const nestedCfg = NESTED_TAB_TRACK_CONFIG[activeTrack];
+  const resolvedNestedId = nestedCfg
+    ? (activeDocId && nestedCfg.groups.some((g) => g.items.some((x) => x.id === activeDocId))
+        ? activeDocId
+        : nestedCfg.groups[0].items[0].id)
+    : activeDocId;
+
   sidebar.innerHTML = `
     <input type="text" class="side-search" id="topic-side-filter" placeholder="Filter topic banks..." />
     <div class="side-group">
       <div class="side-group-title">Mobile &amp; Engineering (${tracks.length})</div>
-      ${tracks.map((t) => `
-        <a class="side-link ${t.track === activeTrack ? 'active' : ''}" href="#/topics/${encodeURIComponent(t.track)}" data-side-item>
-          <span>${t.icon} ${escapeHtml(t.label)}</span>
-          <span class="count">${t.count}</span>
-        </a>
-      `).join('')}
+      ${tracks.map((t) => {
+        const isCurrent = t.track === activeTrack;
+        let nestedHtml = '';
+        if (isCurrent && nestedCfg) {
+          nestedHtml = `
+            <div class="side-nested" id="side-nested-tree">
+              ${nestedCfg.groups.map((g) => {
+                const hasActive = g.items.some((it) => it.id === resolvedNestedId);
+                return `
+                  <details class="side-nested-group" ${hasActive ? 'open' : ''} data-nested-grp>
+                    <summary>
+                      <span>${escapeHtml(g.label)}</span>
+                      <span class="count">${g.items.length}</span>
+                    </summary>
+                    <div class="side-nested-items">
+                      ${g.items.map((it) => `
+                        <a class="side-sublink ${it.id === resolvedNestedId ? 'active' : ''}" href="#/topics/${encodeURIComponent(t.track)}?id=${encodeURIComponent(it.id)}" data-side-subitem title="${escapeHtml(it.label)}">
+                          ${escapeHtml(it.label)}
+                        </a>
+                      `).join('')}
+                    </div>
+                  </details>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+        return `
+          <a class="side-link ${isCurrent ? 'active' : ''}" href="#/topics/${encodeURIComponent(t.track)}" data-side-item>
+            <span>${t.icon} ${escapeHtml(t.label)}</span>
+            <span class="count">${t.count}</span>
+          </a>
+          ${nestedHtml}
+        `;
+      }).join('')}
     </div>
   `;
 
@@ -27,13 +63,23 @@ export async function renderTopics(main, sidebar, routeParam, query) {
     sidebar.querySelectorAll('[data-side-item]').forEach((el) => {
       el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
     });
+    sidebar.querySelectorAll('[data-nested-grp]').forEach((grp) => {
+      let anyVisible = false;
+      grp.querySelectorAll('[data-side-subitem]').forEach((sub) => {
+        const ok = !q || sub.textContent.toLowerCase().includes(q);
+        sub.style.display = ok ? '' : 'none';
+        if (ok) anyVisible = true;
+      });
+      grp.style.display = anyVisible ? '' : 'none';
+      if (q && anyVisible) grp.open = true;
+    });
   });
 
   const chunk = await getTopicChunk(activeTrack);
   const trackMeta = tracks.find((t) => t.track === activeTrack);
 
-  if (NESTED_TAB_TRACK_CONFIG[activeTrack]) {
-    renderNestedTabbedTrack(main, chunk, trackMeta, activeDocId, NESTED_TAB_TRACK_CONFIG[activeTrack]);
+  if (nestedCfg) {
+    renderNestedTabbedTrack(main, chunk, trackMeta, resolvedNestedId, nestedCfg);
     return;
   }
 
@@ -616,52 +662,19 @@ function renderNestedTabbedTrack(main, chunk, trackMeta, focusId, config) {
   }
 
   const doc = chunk.items.find((d) => d.id === activeItemId) || allOrderedDocs[0];
-  const activeConf = progress.topicConf[doc.id];
+  const idx = allOrderedDocs.findIndex((d) => d.id === doc.id);
+  const prev = idx > 0 ? allOrderedDocs[idx - 1] : null;
+  const next = idx >= 0 && idx < allOrderedDocs.length - 1 ? allOrderedDocs[idx + 1] : null;
 
   const nestedHeaderHtml = `
-    <div style="margin-bottom:16px;">
-      <div class="tabs" style="display:flex;flex-wrap:wrap;width:fit-content;margin-bottom:10px;" role="tablist" aria-label="Android Difficulty Levels">
-        ${config.groups.map((g) => `
-          <button class="tab-btn ${g.key === activeGroup.key ? 'active' : ''}" data-nested-group="${escapeHtml(g.key)}" role="tab" aria-selected="${g.key === activeGroup.key}">
-            ${escapeHtml(g.label)} (${g.items.length})
-          </button>
-        `).join('')}
+    <div class="toolbar" style="margin-bottom:10px;">
+      <span class="badge badge-indigo">${escapeHtml(activeGroup.label)}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${prev ? `<a href="#/topics/${encodeURIComponent(trackMeta.track)}?id=${encodeURIComponent(prev.id)}" class="btn btn-secondary btn-sm">← ${escapeHtml(prev.title)}</a>` : ''}
+        ${next ? `<a href="#/topics/${encodeURIComponent(trackMeta.track)}?id=${encodeURIComponent(next.id)}" class="btn btn-secondary btn-sm">${escapeHtml(next.title)} →</a>` : ''}
       </div>
-
-      ${activeGroup.items.length > 1 ? `
-        <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;" role="tablist" aria-label="${escapeHtml(activeGroup.label)} Topics">
-          ${activeGroup.items.map((it) => {
-            const conf = progress.topicConf[it.id];
-            const mark = conf === 'known' ? '🔵 ' : conf === 'fuzzy' ? '🟡 ' : conf === 'unknown' ? '❓ ' : '';
-            return `
-              <button class="chip ${it.id === doc.id ? 'active' : ''}" data-nested-item="${escapeHtml(it.id)}" role="tab" aria-selected="${it.id === doc.id}">
-                ${mark}${escapeHtml(it.label)}
-              </button>
-            `;
-          }).join('')}
-        </div>
-      ` : ''}
     </div>
   `;
 
-  const bindNestedEvents = () => {
-    main.querySelectorAll('[data-nested-group]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const g = config.groups.find((x) => x.key === btn.dataset.nestedGroup);
-        if (g) {
-          const firstId = g.items[0].id;
-          location.hash = `#/topics/${encodeURIComponent(trackMeta.track)}?id=${encodeURIComponent(firstId)}`;
-        }
-      });
-    });
-
-    main.querySelectorAll('[data-nested-item]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.dataset.nestedItem;
-        location.hash = `#/topics/${encodeURIComponent(trackMeta.track)}?id=${encodeURIComponent(targetId)}`;
-      });
-    });
-  };
-
-  renderTopicReader(main, doc, trackMeta, allOrderedDocs, nestedHeaderHtml, bindNestedEvents);
+  renderTopicReader(main, doc, trackMeta, allOrderedDocs, nestedHeaderHtml);
 }

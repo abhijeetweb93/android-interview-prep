@@ -153,6 +153,25 @@ code, pre, kbd { font-family: var(--font-mono); }
   width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
   background: var(--bg); color: var(--text); font-size: 0.84rem; margin-bottom: 12px;
 }
+.side-nested {
+  margin: 4px 0 10px 10px; padding-left: 10px;
+  border-left: 2px solid var(--border);
+}
+.side-nested-group { margin-bottom: 4px; }
+.side-nested-group > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 8px; border-radius: 6px; font-size: 0.81rem; font-weight: 600; color: var(--text);
+}
+.side-nested-group > summary::-webkit-details-marker { display: none; }
+.side-nested-group > summary:hover { background: var(--bg-hover); }
+.side-nested-items { display: flex; flex-direction: column; gap: 2px; margin: 3px 0 6px; }
+.side-sublink {
+  display: block; padding: 5px 8px 5px 12px; border-radius: 6px;
+  font-size: 0.79rem; color: var(--text-muted); text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.side-sublink:hover { background: var(--bg-hover); color: var(--text); text-decoration: none; }
+.side-sublink.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
 
 /* Cards & Grids */
 .hero-banner {
