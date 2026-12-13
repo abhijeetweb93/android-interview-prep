@@ -402,7 +402,7 @@ function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
         if (x.category) lastCat = x.category;
         return `
           ${showCatHeader ? `<h2 class="unified-cat-header" data-cat-header="${escapeHtml(x.category)}" style="margin:26px 0 12px;font-size:1.15rem;color:var(--accent-ink);border-bottom:1px solid var(--border);padding-bottom:6px;">${escapeHtml(x.category)}</h2>` : ''}
-          <section id="unified-sec-${x.short}" class="card unified-section" data-cat="${escapeHtml(x.category || '')}" data-search="${escapeHtml(`${x.pill} ${x.doc.title} ${x.category} ${x.doc.sourcePath}`.toLowerCase())}" style="margin-bottom:20px;scroll-margin-top:128px;">
+          <section id="unified-sec-${x.short}" class="card unified-section" data-cat="${escapeHtml(x.category || '')}" data-search="${escapeHtml(`${x.pill} ${x.doc.title} ${x.category} ${x.doc.sourcePath}`.toLowerCase())}" style="margin-bottom:20px;scroll-margin-top:170px;">
             <div class="pane-header" style="flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="badge badge-indigo">${escapeHtml(x.pill)}</span>

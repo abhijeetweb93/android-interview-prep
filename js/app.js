@@ -31,9 +31,16 @@ async function resolveRepoPath(query) {
   const ctx = (query.get('ctx') || '').replace(/^\/+/, '');
   const manifest = await getManifest();
 
-  if (ctx && !target.includes('/')) {
-    const ctxDir = ctx.includes('/') ? ctx.slice(0, ctx.lastIndexOf('/')) : '';
-    if (ctxDir) target = `${ctxDir}/${target}`;
+  const knownRoots = new Set(['DSA', ...manifest.topicTracks.map((t) => t.track)]);
+  const firstSeg = target.split('/')[0];
+  if (ctx && !knownRoots.has(firstSeg)) {
+    try {
+      const u = new URL(target, `https://repo.local/${ctx}`);
+      target = u.pathname.replace(/^\/+/, '').replace(/\/$/, '');
+    } catch {
+      const ctxDir = ctx.includes('/') ? ctx.slice(0, ctx.lastIndexOf('/')) : '';
+      if (ctxDir) target = `${ctxDir}/${target}`;
+    }
   }
 
   // Check DSA sourcePath lookup
