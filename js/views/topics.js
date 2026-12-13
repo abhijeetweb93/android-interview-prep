@@ -737,6 +737,65 @@ const NESTED_TAB_TRACK_CONFIG = {
       },
     ],
   },
+  java_questions: {
+    groups: [
+      {
+        key: 'beginner',
+        label: '🟢 Beginner',
+        items: [
+          { id: 'topic/java_questions/beginner/Basics', label: 'Java Basics' },
+          { id: 'topic/java_questions/beginner/VariablesAndDataTypes', label: 'Variables & Data Types' },
+          { id: 'topic/java_questions/beginner/ControlFlow', label: 'Control Flow' },
+          { id: 'topic/java_questions/beginner/Arrays', label: 'Arrays' },
+          { id: 'topic/java_questions/beginner/Strings', label: 'Strings' },
+          { id: 'topic/java_questions/beginner/OOPBasics', label: 'OOP Basics' },
+        ],
+      },
+      {
+        key: 'intermediate',
+        label: '🟡 Intermediate',
+        items: [
+          { id: 'topic/java_questions/intermediate/OOPConcepts', label: 'OOP Concepts' },
+          { id: 'topic/java_questions/intermediate/Collections', label: 'Collections Framework' },
+          { id: 'topic/java_questions/intermediate/Generics', label: 'Generics' },
+          { id: 'topic/java_questions/intermediate/ExceptionHandling', label: 'Exception Handling' },
+          { id: 'topic/java_questions/intermediate/LambdaAndStreams', label: 'Lambda and Streams' },
+          { id: 'topic/java_questions/intermediate/Concurrency', label: 'Concurrency' },
+        ],
+      },
+      {
+        key: 'advanced',
+        label: '🔴 Advanced',
+        items: [
+          { id: 'topic/java_questions/advanced/JVMInternals', label: 'JVM Internals' },
+          { id: 'topic/java_questions/advanced/GarbageCollection', label: 'Garbage Collection' },
+          { id: 'topic/java_questions/advanced/ConcurrencyAdvanced', label: 'Concurrency Advanced' },
+          { id: 'topic/java_questions/advanced/ReflectionAndAnnotations', label: 'Reflection & Annotations' },
+          { id: 'topic/java_questions/advanced/DesignPatterns', label: 'Design Patterns' },
+          { id: 'topic/java_questions/advanced/AndroidWithJava', label: 'Android with Java' },
+        ],
+      },
+      {
+        key: 'scenario_based',
+        label: '🎯 Scenario-Based',
+        items: [
+          { id: 'topic/java_questions/scenario_based/README', label: 'Scenarios Overview' },
+          { id: 'topic/java_questions/scenario_based/OOPScenarios', label: 'OOP Scenarios' },
+          { id: 'topic/java_questions/scenario_based/CollectionScenarios', label: 'Collection Scenarios' },
+          { id: 'topic/java_questions/scenario_based/ConcurrencyScenarios', label: 'Concurrency Scenarios' },
+          { id: 'topic/java_questions/scenario_based/AndroidJavaScenarios', label: 'Android Java Scenarios' },
+          { id: 'topic/java_questions/scenario_based/DebuggingScenarios', label: 'Debugging Scenarios' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/java_questions/README', label: 'Java Questions Overview' },
+        ],
+      },
+    ],
+  },
 };
 
 function renderNestedTabbedTrack(main, chunk, trackMeta, focusId, config) {
