@@ -670,6 +670,73 @@ const NESTED_TAB_TRACK_CONFIG = {
       },
     ],
   },
+  kotlin_questions: {
+    groups: [
+      {
+        key: 'beginner',
+        label: '🟢 Beginner',
+        items: [
+          { id: 'topic/kotlin_questions/beginner/Basics', label: 'Kotlin Basics & Hello World' },
+          { id: 'topic/kotlin_questions/beginner/VariablesAndDataTypes', label: 'Variables & Data Types' },
+          { id: 'topic/kotlin_questions/beginner/NullSafety', label: 'Null Safety' },
+          { id: 'topic/kotlin_questions/beginner/ControlFlow', label: 'Control Flow' },
+          { id: 'topic/kotlin_questions/beginner/Functions', label: 'Functions' },
+          { id: 'topic/kotlin_questions/beginner/StringTemplates', label: 'String Templates & Operations' },
+          { id: 'topic/kotlin_questions/beginner/Arrays', label: 'Arrays' },
+          { id: 'topic/kotlin_questions/beginner/TypeChecksAndSmartCasts', label: 'Type Checks & Smart Casts' },
+          { id: 'topic/kotlin_questions/beginner/ExceptionHandling', label: 'Exception Handling' },
+        ],
+      },
+      {
+        key: 'intermediate',
+        label: '🟡 Intermediate',
+        items: [
+          { id: 'topic/kotlin_questions/intermediate/OOP', label: 'Object-Oriented Programming' },
+          { id: 'topic/kotlin_questions/intermediate/DataAndSealedClasses', label: 'Data & Sealed Classes' },
+          { id: 'topic/kotlin_questions/intermediate/Collections', label: 'Collections' },
+          { id: 'topic/kotlin_questions/intermediate/ScopeFunctions', label: 'Scope Functions' },
+          { id: 'topic/kotlin_questions/intermediate/Extensions', label: 'Extension Functions' },
+          { id: 'topic/kotlin_questions/intermediate/LambdasAndHigherOrderFunctions', label: 'Lambdas & Higher-Order' },
+          { id: 'topic/kotlin_questions/intermediate/InlineAndReified', label: 'Inline & Reified Types' },
+          { id: 'topic/kotlin_questions/intermediate/OperatorOverloading', label: 'Operator Overloading' },
+        ],
+      },
+      {
+        key: 'advanced',
+        label: '🔴 Advanced',
+        items: [
+          { id: 'topic/kotlin_questions/advanced/Coroutines', label: 'Coroutines Deep Dive' },
+          { id: 'topic/kotlin_questions/advanced/Flows', label: 'Flows' },
+          { id: 'topic/kotlin_questions/advanced/Generics', label: 'Generics' },
+          { id: 'topic/kotlin_questions/advanced/DelegatedProperties', label: 'Delegated Properties' },
+          { id: 'topic/kotlin_questions/advanced/DSL', label: 'DSL Building' },
+          { id: 'topic/kotlin_questions/advanced/ReflectionAndAnnotations', label: 'Reflection & Annotations' },
+          { id: 'topic/kotlin_questions/advanced/ValueClasses', label: 'Inline & Value Classes' },
+          { id: 'topic/kotlin_questions/advanced/Serialization', label: 'Serialization in Kotlin' },
+        ],
+      },
+      {
+        key: 'scenario_based',
+        label: '🎯 Scenario-Based',
+        items: [
+          { id: 'topic/kotlin_questions/scenario_based/README', label: 'Scenarios Overview' },
+          { id: 'topic/kotlin_questions/scenario_based/NullSafetyScenarios', label: 'Null Safety Scenarios' },
+          { id: 'topic/kotlin_questions/scenario_based/OOPScenarios', label: 'OOP & Design Scenarios' },
+          { id: 'topic/kotlin_questions/scenario_based/CollectionScenarios', label: 'Collections Scenarios' },
+          { id: 'topic/kotlin_questions/scenario_based/ConcurrencyScenarios', label: 'Concurrency & Coroutines' },
+          { id: 'topic/kotlin_questions/scenario_based/PerformanceScenarios', label: 'Performance & Memory' },
+          { id: 'topic/kotlin_questions/scenario_based/RealWorldScenarios', label: 'Real-World App Scenarios' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/kotlin_questions/README', label: 'Kotlin Questions Overview' },
+        ],
+      },
+    ],
+  },
 };
 
 function renderNestedTabbedTrack(main, chunk, trackMeta, focusId, config) {
