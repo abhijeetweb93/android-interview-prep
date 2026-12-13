@@ -32,6 +32,11 @@ export async function renderTopics(main, sidebar, routeParam, query) {
   const chunk = await getTopicChunk(activeTrack);
   const trackMeta = tracks.find((t) => t.track === activeTrack);
 
+  if (NESTED_TAB_TRACK_CONFIG[activeTrack]) {
+    renderNestedTabbedTrack(main, chunk, trackMeta, activeDocId, NESTED_TAB_TRACK_CONFIG[activeTrack]);
+    return;
+  }
+
   if (UNIFIED_TRACK_CONFIG[activeTrack]) {
     renderUnifiedTrack(main, chunk, trackMeta, activeDocId, UNIFIED_TRACK_CONFIG[activeTrack]);
     return;
@@ -109,7 +114,7 @@ export async function renderTopics(main, sidebar, routeParam, query) {
   });
 }
 
-function renderTopicReader(main, doc, trackMeta, siblings) {
+function renderTopicReader(main, doc, trackMeta, siblings, nestedHeaderHtml = '', onNestedEvents = null) {
   const idx = siblings.findIndex((s) => s.id === doc.id);
   const prev = idx > 0 ? siblings[idx - 1] : null;
   const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
@@ -126,8 +131,9 @@ function renderTopicReader(main, doc, trackMeta, siblings) {
         }).join('')}</ul></details>`
       : '';
 
-    main.innerHTML = `
-      <div class="prose-container">
+    const navToolbarHtml = nestedHeaderHtml
+      ? nestedHeaderHtml
+      : `
         <div class="toolbar" style="margin-bottom:10px;">
           <a href="#/topics/${encodeURIComponent(doc.track)}" class="btn btn-secondary btn-sm">← ${escapeHtml(trackMeta.label)}</a>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -135,6 +141,11 @@ function renderTopicReader(main, doc, trackMeta, siblings) {
             ${next ? `<a href="#/topics/${encodeURIComponent(doc.track)}?id=${encodeURIComponent(next.id)}" class="btn btn-secondary btn-sm">Next →</a>` : ''}
           </div>
         </div>
+      `;
+
+    main.innerHTML = `
+      <div class="prose-container">
+        ${navToolbarHtml}
 
         <div class="problem-header">
           <div>
@@ -188,6 +199,7 @@ function renderTopicReader(main, doc, trackMeta, siblings) {
     `;
 
     attachMarkdownHandlers(main);
+    if (onNestedEvents) onNestedEvents();
 
     main.querySelectorAll('[data-toc-scroll]').forEach((a) => {
       a.addEventListener('click', (e) => {
@@ -297,48 +309,6 @@ const UNIFIED_TRACK_CONFIG = {
       { id: 'topic/oops/interface_vs_abstract', short: 'InterfaceVsAbstract', pill: '5 · Interface vs Abstract', category: 'Design Comparison' },
       { id: 'topic/oops/realtime_shopping', short: 'ShoppingApp', pill: '6 · Shopping App (Kotlin)', category: 'Real-Time Application' },
       { id: 'topic/oops/realtime_flutter', short: 'ShoppingFlutter', pill: '7 · Shopping App (Flutter)', category: 'Real-Time Application' },
-    ],
-  },
-  android_questions: {
-    heading: '📱 Android Interview Guide — Complete Question Bank',
-    subtitle: 'All 32 Android Guides on One Page (Beginner · Intermediate · Advanced · Scenarios)',
-    compactFilterBar: true,
-    noteKey: 'topic/android_questions/all',
-    noteTitle: '📝 Android Personal Notes',
-    notePlaceholder: 'Summarize Lifecycle, ViewModel, Compose/Views, Performance, and Scenario takeaways...',
-    order: [
-      { id: 'topic/android_questions/README', short: 'Overview', pill: 'Overview', category: 'Overview' },
-      { id: 'topic/android_questions/beginner/Basics', short: 'Basics', pill: '1 · Basics', category: 'Beginner' },
-      { id: 'topic/android_questions/beginner/ActivityLifecycle', short: 'ActivityLifecycle', pill: '2 · Activity Lifecycle', category: 'Beginner' },
-      { id: 'topic/android_questions/beginner/FragmentLifecycle', short: 'FragmentLifecycle', pill: '3 · Fragment Lifecycle', category: 'Beginner' },
-      { id: 'topic/android_questions/beginner/Intents', short: 'Intents', pill: '4 · Intents', category: 'Beginner' },
-      { id: 'topic/android_questions/beginner/Permissions', short: 'Permissions', pill: '5 · Permissions', category: 'Beginner' },
-      { id: 'topic/android_questions/beginner/UILayouts', short: 'UILayouts', pill: '6 · UI Layouts', category: 'Beginner' },
-      { id: 'topic/android_questions/beginner/RecyclerView', short: 'RecyclerView', pill: '7 · RecyclerView', category: 'Beginner' },
-      { id: 'topic/android_questions/intermediate/ViewModelLiveData', short: 'ViewModelLiveData', pill: '8 · ViewModel & LiveData', category: 'Intermediate' },
-      { id: 'topic/android_questions/intermediate/ArchitecturePatterns', short: 'ArchitecturePatterns', pill: '9 · Architecture Patterns', category: 'Intermediate' },
-      { id: 'topic/android_questions/intermediate/Navigation', short: 'Navigation', pill: '10 · Navigation', category: 'Intermediate' },
-      { id: 'topic/android_questions/intermediate/Retrofit', short: 'Retrofit', pill: '11 · Retrofit', category: 'Intermediate' },
-      { id: 'topic/android_questions/intermediate/RoomDatabase', short: 'RoomDatabase', pill: '12 · Room Database', category: 'Intermediate' },
-      { id: 'topic/android_questions/intermediate/WorkManager', short: 'WorkManager', pill: '13 · WorkManager', category: 'Intermediate' },
-      { id: 'topic/android_questions/intermediate/DataBinding', short: 'DataBinding', pill: '14 · Data & View Binding', category: 'Intermediate' },
-      { id: 'topic/android_questions/intermediate/DataStore', short: 'DataStore', pill: '15 · DataStore', category: 'Intermediate' },
-      { id: 'topic/android_questions/intermediate/Paging3', short: 'Paging3', pill: '16 · Paging 3', category: 'Intermediate' },
-      { id: 'topic/android_questions/advanced/DependencyInjection', short: 'DependencyInjection', pill: '17 · Dependency Injection', category: 'Advanced' },
-      { id: 'topic/android_questions/advanced/Modularization', short: 'Modularization', pill: '18 · Modularization', category: 'Advanced' },
-      { id: 'topic/android_questions/advanced/Performance', short: 'Performance', pill: '19 · Performance', category: 'Advanced' },
-      { id: 'topic/android_questions/advanced/Security', short: 'Security', pill: '20 · Security', category: 'Advanced' },
-      { id: 'topic/android_questions/advanced/Testing', short: 'Testing', pill: '21 · Testing', category: 'Advanced' },
-      { id: 'topic/android_questions/advanced/CustomViews', short: 'CustomViews', pill: '22 · Custom Views', category: 'Advanced' },
-      { id: 'topic/android_questions/advanced/CICD', short: 'CICD', pill: '23 · CI/CD & Publishing', category: 'Advanced' },
-      { id: 'topic/android_questions/advanced/PlayIntegrity', short: 'PlayIntegrity', pill: '24 · Play Integrity', category: 'Advanced' },
-      { id: 'topic/android_questions/scenario_based/README', short: 'ScenariosOverview', pill: '25 · Scenarios Overview', category: 'Scenario-Based' },
-      { id: 'topic/android_questions/scenario_based/LifecycleScenarios', short: 'LifecycleScenarios', pill: '26 · Lifecycle Scenarios', category: 'Scenario-Based' },
-      { id: 'topic/android_questions/scenario_based/UIScenarios', short: 'UIScenarios', pill: '27 · UI Scenarios', category: 'Scenario-Based' },
-      { id: 'topic/android_questions/scenario_based/ArchitectureScenarios', short: 'ArchitectureScenarios', pill: '28 · Architecture Scenarios', category: 'Scenario-Based' },
-      { id: 'topic/android_questions/scenario_based/BackgroundTaskScenarios', short: 'BackgroundTaskScenarios', pill: '29 · Background Tasks', category: 'Scenario-Based' },
-      { id: 'topic/android_questions/scenario_based/NetworkingScenarios', short: 'NetworkingScenarios', pill: '30 · Networking Scenarios', category: 'Scenario-Based' },
-      { id: 'topic/android_questions/scenario_based/DebuggingScenarios', short: 'DebuggingScenarios', pill: '31 · Debugging Scenarios', category: 'Scenario-Based' },
     ],
   },
   jetpack_compose_questions: {
@@ -555,4 +525,143 @@ function renderUnifiedTrack(main, chunk, trackMeta, focusId, config) {
       });
     }
   }
+}
+
+const NESTED_TAB_TRACK_CONFIG = {
+  android_questions: {
+    groups: [
+      {
+        key: 'beginner',
+        label: '🟢 Beginner',
+        items: [
+          { id: 'topic/android_questions/beginner/Basics', label: 'Android Basics & Project Structure' },
+          { id: 'topic/android_questions/beginner/ActivityLifecycle', label: 'Activity & Lifecycle' },
+          { id: 'topic/android_questions/beginner/FragmentLifecycle', label: 'Fragment & Lifecycle' },
+          { id: 'topic/android_questions/beginner/Intents', label: 'Intents & Intent Filters' },
+          { id: 'topic/android_questions/beginner/UILayouts', label: 'UI Layouts & Views' },
+          { id: 'topic/android_questions/beginner/RecyclerView', label: 'RecyclerView & Adapter Patterns' },
+          { id: 'topic/android_questions/beginner/Permissions', label: 'Permissions & Runtime Permissions' },
+        ],
+      },
+      {
+        key: 'intermediate',
+        label: '🟡 Intermediate',
+        items: [
+          { id: 'topic/android_questions/intermediate/ArchitecturePatterns', label: 'Architecture Patterns (MVC, MVP, MVVM)' },
+          { id: 'topic/android_questions/intermediate/ViewModelLiveData', label: 'ViewModel & LiveData' },
+          { id: 'topic/android_questions/intermediate/Navigation', label: 'Navigation Component' },
+          { id: 'topic/android_questions/intermediate/DataBinding', label: 'Data Binding & View Binding' },
+          { id: 'topic/android_questions/intermediate/WorkManager', label: 'WorkManager & Background Tasks' },
+          { id: 'topic/android_questions/intermediate/RoomDatabase', label: 'Room Database' },
+          { id: 'topic/android_questions/intermediate/Retrofit', label: 'Retrofit & Networking' },
+          { id: 'topic/android_questions/intermediate/DataStore', label: 'DataStore' },
+          { id: 'topic/android_questions/intermediate/Paging3', label: 'Paging 3' },
+        ],
+      },
+      {
+        key: 'advanced',
+        label: '🔴 Advanced',
+        items: [
+          { id: 'topic/android_questions/advanced/Performance', label: 'Performance Optimization' },
+          { id: 'topic/android_questions/advanced/DependencyInjection', label: 'Dependency Injection (Dagger/Hilt)' },
+          { id: 'topic/android_questions/advanced/Security', label: 'Security & Encryption' },
+          { id: 'topic/android_questions/advanced/CustomViews', label: 'Custom Views & Canvas' },
+          { id: 'topic/android_questions/advanced/Testing', label: 'Testing (Unit, UI, Integration)' },
+          { id: 'topic/android_questions/advanced/CICD', label: 'CI/CD & App Publishing' },
+          { id: 'topic/android_questions/advanced/Modularization', label: 'Modularization' },
+          { id: 'topic/android_questions/advanced/PlayIntegrity', label: 'Play Integrity API' },
+        ],
+      },
+      {
+        key: 'scenario_based',
+        label: '🎯 Scenario-Based',
+        items: [
+          { id: 'topic/android_questions/scenario_based/README', label: 'Scenarios Overview' },
+          { id: 'topic/android_questions/scenario_based/LifecycleScenarios', label: 'Lifecycle & Memory Leak Scenarios' },
+          { id: 'topic/android_questions/scenario_based/UIScenarios', label: 'UI & RecyclerView Scenarios' },
+          { id: 'topic/android_questions/scenario_based/ArchitectureScenarios', label: 'Architecture & State Scenarios' },
+          { id: 'topic/android_questions/scenario_based/BackgroundTaskScenarios', label: 'Background Task Scenarios' },
+          { id: 'topic/android_questions/scenario_based/NetworkingScenarios', label: 'Networking & Data Scenarios' },
+          { id: 'topic/android_questions/scenario_based/DebuggingScenarios', label: 'Performance & Debugging Scenarios' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/android_questions/README', label: 'Android Questions Overview' },
+        ],
+      },
+    ],
+  },
+};
+
+function renderNestedTabbedTrack(main, chunk, trackMeta, focusId, config) {
+  const allOrderedDocs = config.groups.flatMap((g) => g.items)
+    .map((it) => chunk.items.find((d) => d.id === it.id))
+    .filter(Boolean);
+
+  let activeGroup = config.groups[0];
+  let activeItemId = activeGroup.items[0].id;
+
+  if (focusId) {
+    for (const g of config.groups) {
+      const hit = g.items.find((x) => x.id === focusId);
+      if (hit) {
+        activeGroup = g;
+        activeItemId = hit.id;
+        break;
+      }
+    }
+  }
+
+  const doc = chunk.items.find((d) => d.id === activeItemId) || allOrderedDocs[0];
+  const activeConf = progress.topicConf[doc.id];
+
+  const nestedHeaderHtml = `
+    <div style="margin-bottom:16px;">
+      <div class="tabs" style="display:flex;flex-wrap:wrap;width:fit-content;margin-bottom:10px;" role="tablist" aria-label="Android Difficulty Levels">
+        ${config.groups.map((g) => `
+          <button class="tab-btn ${g.key === activeGroup.key ? 'active' : ''}" data-nested-group="${escapeHtml(g.key)}" role="tab" aria-selected="${g.key === activeGroup.key}">
+            ${escapeHtml(g.label)} (${g.items.length})
+          </button>
+        `).join('')}
+      </div>
+
+      ${activeGroup.items.length > 1 ? `
+        <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;" role="tablist" aria-label="${escapeHtml(activeGroup.label)} Topics">
+          ${activeGroup.items.map((it) => {
+            const conf = progress.topicConf[it.id];
+            const mark = conf === 'known' ? '🔵 ' : conf === 'fuzzy' ? '🟡 ' : conf === 'unknown' ? '❓ ' : '';
+            return `
+              <button class="chip ${it.id === doc.id ? 'active' : ''}" data-nested-item="${escapeHtml(it.id)}" role="tab" aria-selected="${it.id === doc.id}">
+                ${mark}${escapeHtml(it.label)}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+
+  const bindNestedEvents = () => {
+    main.querySelectorAll('[data-nested-group]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const g = config.groups.find((x) => x.key === btn.dataset.nestedGroup);
+        if (g) {
+          const firstId = g.items[0].id;
+          location.hash = `#/topics/${encodeURIComponent(trackMeta.track)}?id=${encodeURIComponent(firstId)}`;
+        }
+      });
+    });
+
+    main.querySelectorAll('[data-nested-item]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.nestedItem;
+        location.hash = `#/topics/${encodeURIComponent(trackMeta.track)}?id=${encodeURIComponent(targetId)}`;
+      });
+    });
+  };
+
+  renderTopicReader(main, doc, trackMeta, allOrderedDocs, nestedHeaderHtml, bindNestedEvents);
 }
