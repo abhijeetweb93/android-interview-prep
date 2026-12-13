@@ -870,6 +870,252 @@ const NESTED_TAB_TRACK_CONFIG = {
       },
     ],
   },
+  flutter_questions: {
+    groups: [
+      {
+        key: 'beginner',
+        label: '🟢 Beginner',
+        items: [
+          { id: 'topic/flutter_questions/beginner/DartBasics', label: 'Dart Basics' },
+          { id: 'topic/flutter_questions/beginner/Basics', label: 'Flutter Basics' },
+          { id: 'topic/flutter_questions/beginner/Widgets', label: 'Widgets' },
+          { id: 'topic/flutter_questions/beginner/Layouts', label: 'Layouts' },
+          { id: 'topic/flutter_questions/beginner/StateManagement', label: 'State Management' },
+          { id: 'topic/flutter_questions/beginner/Navigation', label: 'Navigation' },
+        ],
+      },
+      {
+        key: 'intermediate',
+        label: '🟡 Intermediate',
+        items: [
+          { id: 'topic/flutter_questions/intermediate/StateManagementAdvanced', label: 'State Management Advanced' },
+          { id: 'topic/flutter_questions/intermediate/CustomWidgets', label: 'Custom Widgets' },
+          { id: 'topic/flutter_questions/intermediate/Animations', label: 'Animations' },
+          { id: 'topic/flutter_questions/intermediate/HTTPNetworking', label: 'HTTP Networking' },
+          { id: 'topic/flutter_questions/intermediate/FirebaseIntegration', label: 'Firebase Integration' },
+          { id: 'topic/flutter_questions/intermediate/Testing', label: 'Testing' },
+        ],
+      },
+      {
+        key: 'advanced',
+        label: '🔴 Advanced',
+        items: [
+          { id: 'topic/flutter_questions/advanced/DartAdvanced', label: 'Dart Advanced' },
+          { id: 'topic/flutter_questions/advanced/FlutterInternals', label: 'Flutter Internals' },
+          { id: 'topic/flutter_questions/advanced/ArchitecturePatterns', label: 'Architecture Patterns' },
+          { id: 'topic/flutter_questions/advanced/DependencyInjection', label: 'Dependency Injection' },
+          { id: 'topic/flutter_questions/advanced/PlatformChannels', label: 'Platform Channels' },
+          { id: 'topic/flutter_questions/advanced/Performance', label: 'Performance' },
+          { id: 'topic/flutter_questions/advanced/CICD', label: 'CI/CD' },
+        ],
+      },
+      {
+        key: 'scenario_based',
+        label: '🎯 Scenario-Based',
+        items: [
+          { id: 'topic/flutter_questions/scenario_based/README', label: 'Scenarios Overview' },
+          { id: 'topic/flutter_questions/scenario_based/StateManagementScenarios', label: 'State Management Scenarios' },
+          { id: 'topic/flutter_questions/scenario_based/UIScenarios', label: 'UI Scenarios' },
+          { id: 'topic/flutter_questions/scenario_based/NavigationScenarios', label: 'Navigation Scenarios' },
+          { id: 'topic/flutter_questions/scenario_based/PerformanceScenarios', label: 'Performance Scenarios' },
+          { id: 'topic/flutter_questions/scenario_based/DebuggingScenarios', label: 'Debugging Scenarios' },
+        ],
+      },
+      {
+        key: 'state_management',
+        label: '🧠 State Management',
+        items: [
+          { id: 'topic/flutter_questions/state_management/README', label: 'State Deep Dive' },
+          { id: 'topic/flutter_questions/state_management/Fundamentals', label: 'Fundamentals' },
+          { id: 'topic/flutter_questions/state_management/Provider', label: 'Provider' },
+          { id: 'topic/flutter_questions/state_management/Riverpod', label: 'Riverpod' },
+          { id: 'topic/flutter_questions/state_management/BLoC', label: 'BLoC' },
+          { id: 'topic/flutter_questions/state_management/GetX', label: 'GetX' },
+          { id: 'topic/flutter_questions/state_management/MobX', label: 'MobX' },
+          { id: 'topic/flutter_questions/state_management/Redux', label: 'Redux' },
+          { id: 'topic/flutter_questions/state_management/Comparison', label: 'Comparison' },
+          { id: 'topic/flutter_questions/state_management/BestPractices', label: 'Best Practices' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/flutter_questions/README', label: 'Flutter Overview' },
+        ],
+      },
+    ],
+  },
+  kmp_questions: {
+    groups: [
+      {
+        key: 'beginner',
+        label: '🟢 Beginner',
+        items: [
+          { id: 'topic/kmp_questions/beginner/Basics', label: 'KMP Basics' },
+          { id: 'topic/kmp_questions/beginner/ProjectSetup', label: 'Project Setup' },
+          { id: 'topic/kmp_questions/beginner/CommonCode', label: 'Common Code' },
+          { id: 'topic/kmp_questions/beginner/ExpectActual', label: 'Expect / Actual' },
+          { id: 'topic/kmp_questions/beginner/PlatformSpecific', label: 'Platform-Specific Code' },
+        ],
+      },
+      {
+        key: 'intermediate',
+        label: '🟡 Intermediate',
+        items: [
+          { id: 'topic/kmp_questions/intermediate/Architecture', label: 'Architecture' },
+          { id: 'topic/kmp_questions/intermediate/Coroutines', label: 'Coroutines' },
+          { id: 'topic/kmp_questions/intermediate/Networking', label: 'Networking' },
+          { id: 'topic/kmp_questions/intermediate/Database', label: 'Database' },
+          { id: 'topic/kmp_questions/intermediate/DependencyInjection', label: 'Dependency Injection' },
+          { id: 'topic/kmp_questions/intermediate/Testing', label: 'Testing' },
+        ],
+      },
+      {
+        key: 'advanced',
+        label: '🔴 Advanced',
+        items: [
+          { id: 'topic/kmp_questions/advanced/ComposeMultiplatform', label: 'Compose Multiplatform' },
+          { id: 'topic/kmp_questions/advanced/LibraryDevelopment', label: 'Library Development' },
+          { id: 'topic/kmp_questions/advanced/Migration', label: 'Migration' },
+          { id: 'topic/kmp_questions/advanced/Performance', label: 'Performance' },
+          { id: 'topic/kmp_questions/advanced/CICD', label: 'KMP CI/CD' },
+        ],
+      },
+      {
+        key: 'scenario_based',
+        label: '🎯 Scenario-Based',
+        items: [
+          { id: 'topic/kmp_questions/scenario_based/KMPScenarios', label: 'KMP Scenarios' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/kmp_questions/README', label: 'KMP Overview' },
+        ],
+      },
+    ],
+  },
+  testing_questions: {
+    groups: [
+      {
+        key: 'core',
+        label: '🧪 Testing Topics',
+        items: [
+          { id: 'topic/testing_questions/UnitTesting', label: 'Unit Testing (JUnit)' },
+          { id: 'topic/testing_questions/Mockito', label: 'Mockito' },
+          { id: 'topic/testing_questions/Espresso', label: 'Espresso (UI Testing)' },
+          { id: 'topic/testing_questions/ComposeTesting', label: 'Compose Testing' },
+          { id: 'topic/testing_questions/TDD', label: 'TDD (Test-Driven Dev)' },
+          { id: 'topic/testing_questions/TestingScenarios', label: 'Testing Scenarios' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/testing_questions/README', label: 'Testing Overview' },
+        ],
+      },
+    ],
+  },
+  cicd_questions: {
+    groups: [
+      {
+        key: 'pipelines',
+        label: '🚀 CI/CD Pipelines',
+        items: [
+          { id: 'topic/cicd_questions/GitHubActions', label: 'GitHub Actions' },
+          { id: 'topic/cicd_questions/Jenkins', label: 'Jenkins' },
+          { id: 'topic/cicd_questions/CICDScenarios', label: 'CI/CD Scenarios' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/cicd_questions/README', label: 'CI/CD Overview' },
+        ],
+      },
+    ],
+  },
+  security_questions: {
+    groups: [
+      {
+        key: 'topics',
+        label: '🔐 Security Topics',
+        items: [
+          { id: 'topic/security_questions/Keystore', label: 'Android Keystore' },
+          { id: 'topic/security_questions/DataEncryption', label: 'Data Encryption' },
+          { id: 'topic/security_questions/SSLPinning', label: 'SSL Pinning' },
+          { id: 'topic/security_questions/BiometricAuth', label: 'Biometric Authentication' },
+          { id: 'topic/security_questions/SecurityScenarios', label: 'Security Scenarios' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/security_questions/README', label: 'Security Overview' },
+        ],
+      },
+    ],
+  },
+  firebase_questions: {
+    groups: [
+      {
+        key: 'beginner',
+        label: '🟢 Beginner',
+        items: [
+          { id: 'topic/firebase_questions/beginner/Authentication', label: 'Authentication' },
+          { id: 'topic/firebase_questions/beginner/FirestoreBasics', label: 'Firestore Basics' },
+          { id: 'topic/firebase_questions/beginner/RealtimeDatabase', label: 'Realtime Database' },
+          { id: 'topic/firebase_questions/beginner/Storage', label: 'Firebase Storage' },
+          { id: 'topic/firebase_questions/beginner/Crashlytics', label: 'Crashlytics' },
+        ],
+      },
+      {
+        key: 'intermediate',
+        label: '🟡 Intermediate',
+        items: [
+          { id: 'topic/firebase_questions/intermediate/FCM', label: 'FCM (Cloud Messaging)' },
+          { id: 'topic/firebase_questions/intermediate/CloudFunctions', label: 'Cloud Functions' },
+          { id: 'topic/firebase_questions/intermediate/RemoteConfig', label: 'Remote Config' },
+          { id: 'topic/firebase_questions/intermediate/SecurityRules', label: 'Security Rules' },
+          { id: 'topic/firebase_questions/intermediate/Analytics', label: 'Analytics' },
+        ],
+      },
+      {
+        key: 'advanced',
+        label: '🔴 Advanced',
+        items: [
+          { id: 'topic/firebase_questions/advanced/Architecture', label: 'Architecture' },
+          { id: 'topic/firebase_questions/advanced/AppCheck', label: 'App Check' },
+          { id: 'topic/firebase_questions/advanced/Performance', label: 'Performance' },
+          { id: 'topic/firebase_questions/advanced/Scaling', label: 'Scaling' },
+          { id: 'topic/firebase_questions/advanced/CostOptimization', label: 'Cost Optimization' },
+        ],
+      },
+      {
+        key: 'scenario_based',
+        label: '🎯 Scenario-Based',
+        items: [
+          { id: 'topic/firebase_questions/scenario_based/DataModelingScenarios', label: 'Data Modeling Scenarios' },
+          { id: 'topic/firebase_questions/scenario_based/SecurityScenarios', label: 'Security Scenarios' },
+          { id: 'topic/firebase_questions/scenario_based/PerformanceScenarios', label: 'Performance Scenarios' },
+        ],
+      },
+      {
+        key: 'overview',
+        label: '📋 Overview',
+        items: [
+          { id: 'topic/firebase_questions/README', label: 'Firebase Overview' },
+        ],
+      },
+    ],
+  },
 };
 
 function renderNestedTabbedTrack(main, chunk, trackMeta, focusId, config) {
